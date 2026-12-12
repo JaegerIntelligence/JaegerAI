@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Maeve Books</title>
+  <link rel="icon" type="image/png" sizes="16x16" href="icons/icon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="icons/icon-48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="icon" type="image/png" sizes="256x256" href="icons/icon-256.png">
+  <link rel="stylesheet" href="books.css">
+  <script type="module" src="books.js"></script>
+</head>
+<body data-view="shelf">
+  <header class="top">
+    <div class="brand"><span class="mark">◆</span> Maeve <span class="thin">Books</span></div>
+    <nav class="sections">
+      <button data-view="shelf" class="on"><i>❖</i> Shelf</button>
+      <button data-view="book" id="book-tab" disabled><i>✎</i> <span id="book-tab-name">Book</span></button>
+      <button data-view="refs"><i>✦</i> References</button>
+    </nav>
+    <div class="engine" id="engine">Runs on this PC</div>
+  </header>
+
+  <!-- ================= SHELF ================= -->
+  <main class="view shelf" data-for="shelf">
+    <section class="panel maker-panel">
+      <h2>Start a new book</h2>
+      <div class="kind-toggle" id="kind-toggle">
+        <button data-kind="novel" class="on"><b>Light novel</b><small>Chapters of prose, cover and illustrations</small></button>
+        <button data-kind="manga"><b>Manga</b><small>Drawn pages, panels and speech balloons</small></button>
+      </div>
+      <label class="label">Title <small>(empty: Maeve names it, light-novel style)</small></label>
+      <input class="field" id="nb-title" maxlength="160" placeholder="I Got Reincarnated as…">
+      <label class="label">Genres</label>
+      <div class="chips" id="nb-genres"></div>
+      <label class="label">Premise <small>(what it's about; empty: Maeve invents one)</small></label>
+      <textarea id="nb-premise" rows="4" placeholder="A burned-out office worker dies saving a stray cat and wakes up as the weakest summoner in a world where…"></textarea>
+      <label class="label">Protagonist ideas</label>
+      <textarea id="nb-hero" rows="2" placeholder="Name, personality, the cheat skill…"></textarea>
+      <label class="label">Inspired by <small>(works you like; Maeve looks them up online for their feel, never copies)</small></label>
+      <input class="field" id="nb-inspired" placeholder="Mushoku Tensei, Solo Leveling, Jujutsu Kaisen">
+      <div class="two">
+        <div><label class="label">Chapters</label><input class="field" type="number" id="nb-chapters" min="1" max="40" value="10"></div>
+        <div class="novel-only"><label class="label">Words a chapter</label><input class="field" type="number" id="nb-words" min="1200" max="8000" step="200" value="3600"></div>
+        <div class="manga-only"><label class="label">Pages a chapter</label><input class="field" type="number" id="nb-pages" min="2" max="24" value="8"></div>
+      </div>
+      <div class="two novel-only">
+        <div><label class="label">Narration</label><select class="field" id="nb-pov"><option value="first">First person (most isekai LNs)</option><option value="third">Third person</option></select></div>
+        <div><label class="label">Illustrations</label><select class="field" id="nb-illus"><option value="color">Color, one a chapter</option><option value="bw">Black and white, one a chapter</option><option value="off">None</option></select></div>
+      </div>
+      <div class="two manga-only">
+        <div><label class="label">Art</label><select class="field" id="nb-art"></select></div>
+        <div><label class="label">Reading direction</label><select class="field" id="nb-rtl"><option value="1">Right to left (Japanese)</option><option value="0">Left to right</option></select></div>
+      </div>
+      <label class="check manga-only"><input type="checkbox" id="nb-tone"> Screentone dots in the shading <small>(black and white only)</small></label>
+      <div class="two">
+        <div><label class="label">Romance</label><select class="field" id="nb-heat"><option value="off">Fade to black</option><option value="sweet">Sweet</option><option value="steamy">Steamy</option></select></div>
+        <div><label class="label">&nbsp;</label><label class="check" style="margin-top:4px"><input type="checkbox" id="nb-research" checked> Research online first</label></div>
+      </div>
+      <label class="label">Faces from Studio <small>(optional: give a Studio character a role so their face stays the same in every picture)</small></label>
+      <div id="nb-cast"></div>
+      <button class="link" id="nb-add-cast">＋ Add a character</button>
+      <div class="row end"><button class="primary" id="nb-start">✦ Start the book</button></div>
+    </section>
+    <section class="panel">
+      <div class="row between"><h2>Your shelf</h2><span class="hint" id="shelf-count"></span></div>
+      <div class="shelf-grid" id="shelf"></div>
+    </section>
+  </main>
+
+  <!-- ================= BOOK ================= -->
+  <main class="view book" data-for="book">
+    <aside class="panel toc">
+      <div class="book-head" id="book-head"></div>
+      <div class="row wrapbtns">
+        <button class="primary" id="write-next">✎ Write next chapter</button>
+      </div>
+      <div class="row wrapbtns">
+        <select class="field small" id="write-count"><option>1</option><option>2</option><option>3</option><option>5</option><option>10</option></select>
+        <button class="ghost" id="write-many">Write that many</button>
+        <button class="ghost danger" id="stop">■ Stop</button>
+      </div>
+      <div class="label">Chapters</div>
+      <div id="chapters" class="chapter-list"></div>
+      <button class="link" id="outline-more">＋ Plan 3 more chapters</button>
+    </aside>
+
+    <section class="stage">
+      <div class="stage-head"><div><div class="where" id="where"></div><div class="tale-title" id="chapter-title"></div></div>
+        <div class="badges" id="chapter-tools"></div></div>
+      <div class="feed" id="reader"></div>
+      <div class="status hidden" id="busy"><span class="spinner"></span><span id="busy-text"></span></div>
+    </section>
+
+    <aside class="panel side">
+      <div class="tabs six" id="side-tabs">
+        <button class="tab active" data-tab="cast">Cast</button>
+        <button class="tab" data-tab="world">World</button>
+        <button class="tab" data-tab="outline">Outline</button>
+        <button class="tab" data-tab="craft">Craft</button>
+        <button class="tab" data-tab="export">Export</button>
+        <button class="tab" data-tab="settings">⚙</button>
+      </div>
+      <div id="side"></div>
+    </aside>
+  </main>
+
+  <!-- ================= REFERENCES ================= -->
+  <main class="view refs" data-for="refs">
+    <aside class="panel">
+      <h2>Reference notes</h2>
+      <p class="hint">Maeve reads these before she plans a book. Built-in notes are always here; researched ones are
+        saved from the web so they work offline (on the laptop too).</p>
+      <div class="research-box">
+        <input class="field" id="rs-topic" placeholder="A genre, a craft topic, or a series you like">
+        <div class="row">
+          <select class="field small" id="rs-kind"><option value="craft">How to write it</option><option value="work">A series I like</option></select>
+          <button class="primary" id="rs-go">Research</button>
+        </div>
+        <p class="hint" id="rs-online"></p>
+      </div>
+      <div id="ref-list" class="ref-list"></div>
+    </aside>
+    <section class="panel">
+      <div class="row between"><h2 id="ref-title">Pick a note</h2><div class="row" style="margin:0">
+        <button class="ghost hidden" id="ref-edit">Edit</button><button class="primary hidden" id="ref-save">Save</button></div></div>
+      <div class="hint" id="ref-meta"></div>
+      <div id="ref-body" class="ref-body"></div>
+      <textarea id="ref-text" class="hidden ref-text"></textarea>
+    </section>
+  </main>
+
+  <div class="toast hidden" id="toast"></div>
+  <div class="lightbox hidden" id="lightbox"><img alt=""></div>
+  <dialog id="ask"><form method="dialog"><h3 id="ask-title"></h3><p class="hint" id="ask-hint"></p>
+    <textarea id="ask-text" rows="4"></textarea>
+    <div class="row end"><button class="ghost" value="cancel">Cancel</button><button class="primary" value="ok" id="ask-ok">Go</button></div></form></dialog>
+</body>
+</html>

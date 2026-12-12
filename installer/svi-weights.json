@@ -1,0 +1,50 @@
+[
+  {
+    "repository": "QuantStack/Wan2.2-I2V-A14B-GGUF",
+    "revision": "6c6717459277b9cd1f72579d78a0fd62a79e57dc",
+    "path": "HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K_M.gguf",
+    "bytes": 9651728896,
+    "sha256": "836250abfaa3411694e2c9cf3a0cc18265329d5156d81aa116d5366b0f8f02e7",
+    "destination": "models/unet/Wan2.2-I2V-A14B-HighNoise-Q4_K_M.gguf"
+  },
+  {
+    "repository": "QuantStack/Wan2.2-I2V-A14B-GGUF",
+    "revision": "6c6717459277b9cd1f72579d78a0fd62a79e57dc",
+    "path": "LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M.gguf",
+    "bytes": 9651728896,
+    "sha256": "e2f98d834af009d035c6b0918268f2eba0aa8a63025ce942277e2384d40b0866",
+    "destination": "models/unet/Wan2.2-I2V-A14B-LowNoise-Q4_K_M.gguf"
+  },
+  {
+    "repository": "Kijai/WanVideo_comfy",
+    "revision": "8260d429d19fd7a72304cad059160b95d843913f",
+    "path": "LoRAs/Stable-Video-Infinity/v2.0/SVI_v2_PRO_Wan2.2-I2V-A14B_HIGH_lora_rank_128_fp16.safetensors",
+    "bytes": 1226934120,
+    "sha256": "6ddfead305cb315612bfe47291aada7431ca6bba688e88df3b2b43788ee11679",
+    "destination": "models/loras/SVI_v2_PRO_Wan2.2-I2V-A14B_HIGH_lora_rank_128_fp16.safetensors"
+  },
+  {
+    "repository": "Kijai/WanVideo_comfy",
+    "revision": "8260d429d19fd7a72304cad059160b95d843913f",
+    "path": "LoRAs/Stable-Video-Infinity/v2.0/SVI_v2_PRO_Wan2.2-I2V-A14B_LOW_lora_rank_128_fp16.safetensors",
+    "bytes": 1226934120,
+    "sha256": "eae247da55aab0ee67f8ad99fa46aac09b69156e2ae7080b4737d611780aa7af",
+    "destination": "models/loras/SVI_v2_PRO_Wan2.2-I2V-A14B_LOW_lora_rank_128_fp16.safetensors"
+  },
+  {
+    "repository": "city96/umt5-xxl-encoder-gguf",
+    "revision": "b535255bee98c2b0a59ea7c0ae2dcd0c6657b3b7",
+    "path": "umt5-xxl-encoder-Q5_K_M.gguf",
+    "bytes": 4145878880,
+    "sha256": "eaea358bb438c5d211721a4feecc162000e3636e9cb96f51e216f1f44ebd12ce",
+    "destination": "models/text_encoders/umt5-xxl-encoder-Q5_K_M.gguf"
+  },
+  {
+    "repository": "Comfy-Org/Wan-2.2",
+    "revision": "ee6f4a40737a995bf5818954cfce6d59443b0f04",
+    "path": "split_files/vae/wan_2.1_vae.safetensors",
+    "bytes": 253815318,
+    "sha256": "2fc39d31359a4b0a64f55876d8ff7fa8d780956ae2cb13463b0223e15148976b",
+    "destination": "models/vae/wan_2.1_vae.safetensors"
+  }
+]

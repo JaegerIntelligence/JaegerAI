@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Maeve Studio</title>
+  <link rel="icon" type="image/png" sizes="16x16" href="icons/icon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="icons/icon-48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="icon" type="image/png" sizes="256x256" href="icons/icon-256.png">
+  <link rel="stylesheet" href="studio.css">
+  <script type="importmap">
+    { "imports": { "three": "./three/build/three.module.js", "three/addons/": "./three/examples/jsm/" } }
+  </script>
+  <script type="module" src="studio.js"></script>
+</head>
+<body data-section="models">
+  <header class="top">
+    <div class="brand"><span class="mark">◆</span> Maeve <span class="thin">Studio</span></div>
+    <nav class="sections" role="tablist">
+      <button data-section="models" class="on" role="tab"><i>◇</i> Models</button>
+      <button data-section="audio" role="tab"><i>♪</i> Music &amp; Sounds</button>
+      <button data-section="animations" role="tab"><i>✦</i> Animations</button>
+      <button data-section="pictures" role="tab"><i>❖</i> Pictures</button>
+      <button data-section="videos" role="tab"><i>▶</i> Video</button>
+      <button data-section="train" role="tab" title="Teach Maeve a character or a style from your pictures"><i>◈</i> Train</button>
+    </nav>
+    <div class="engine" id="engine">Runs on this PC, offline</div>
+  </header>
+
+  <main class="layout">
+    <!-- ===== create: models ===== -->
+    <section class="panel create" data-for="models">
+      <div class="tabs three" role="tablist">
+        <button class="tab active" data-mode="text" role="tab">Text</button>
+        <button class="tab" data-mode="image" role="tab">Image</button>
+        <button class="tab" data-mode="multiview" role="tab" title="Front plus other sides of the same object">Multi-view</button>
+      </div>
+
+      <div class="mode" data-mode-panel="text">
+        <label class="label" for="prompt">Describe your model</label>
+        <textarea id="prompt" rows="5" maxlength="600"
+          placeholder="A carved wooden treasure chest with gold trim and a heavy iron lock"></textarea>
+        <div class="chips" data-fill="prompt">
+          <button class="chip">stylized fantasy sword with a glowing blue gem</button>
+          <button class="chip">cute round robot mascot</button>
+          <button class="chip">ornate elegant lantern</button>
+          <button class="chip">low poly pine tree</button>
+        </div>
+        <p class="hint">Maeve draws a concept picture first, then builds the model from it.</p>
+      </div>
+
+      <div class="mode hidden" data-mode-panel="image">
+        <label class="label">Your picture</label>
+        <div class="drop big" data-slot="front" tabindex="0">
+          <img alt="" class="hidden">
+          <div class="drop-text"><b>Drop a picture here</b><br>or click to choose one<br><small>One object, whole, plain background works best</small></div>
+        </div>
+      </div>
+
+      <div class="mode hidden" data-mode-panel="multiview">
+        <label class="label">Sides of the same object <small>(front plus at least one more)</small></label>
+        <div class="views">
+          <div class="drop" data-slot="front" tabindex="0"><img alt="" class="hidden"><div class="drop-text"><b>Front</b><br><small>needed</small></div></div>
+          <div class="drop" data-slot="left" tabindex="0"><img alt="" class="hidden"><div class="drop-text"><b>Left</b></div></div>
+          <div class="drop" data-slot="back" tabindex="0"><img alt="" class="hidden"><div class="drop-text"><b>Back</b></div></div>
+          <div class="drop" data-slot="right" tabindex="0"><img alt="" class="hidden"><div class="drop-text"><b>Right</b></div></div>
+        </div>
+        <p class="hint">Every side you add tightens the shape. Same object, same distance, plain background.</p>
+      </div>
+      <input type="file" id="file" accept="image/*" class="hidden">
+
+      <label class="label" for="name">Name <small>(optional)</small></label>
+      <input id="name" class="field" maxlength="80" placeholder="Treasure chest">
+
+      <label class="label">Quality</label>
+      <div class="segment" id="quality">
+        <button data-q="fast">Fast<small>~40 s</small></button>
+        <button data-q="balanced" class="on">Balanced<small>~1 min</small></button>
+        <button data-q="detailed">Detailed<small>~2 min</small></button>
+        <button data-q="hyper" title="Full-size models, a much finer mesh (up to 500,000 faces) and a 4K texture">Hyper detailed<small>~10–12 min · up to 500,000 faces · 4K texture</small></button>
+      </div>
+
+      <label class="switch"><input type="checkbox" id="texture" checked><span></span> Paint a texture</label>
+
+      <button class="generate" data-generate="model">Generate model</button>
+      <p class="error" data-error="model"></p>
+    </section>
+
+    <!-- ===== create: music & sounds ===== -->
+    <section class="panel create hidden" data-for="audio">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-audio="sound" role="tab">Sound effect</button>
+        <button class="tab" data-audio="music" role="tab">Music</button>
+      </div>
+
+      <div data-audio-panel="sound">
+        <label class="label" for="soundPrompt">Describe the sound</label>
+        <textarea id="soundPrompt" rows="4" maxlength="500" placeholder="A heavy wooden door creaking open in a stone castle"></textarea>
+        <div class="chips" data-fill="soundPrompt">
+          <button class="chip">coin pickup chime, bright and short</button>
+          <button class="chip">sword swing whoosh</button>
+          <button class="chip">footsteps on gravel</button>
+          <button class="chip">magic spell sparkle</button>
+          <button class="chip">rain on a window</button>
+        </div>
+        <label class="label">Length <small id="soundSecondsText">4 s</small></label>
+        <input type="range" id="soundSeconds" min="1" max="10" step="0.5" value="4">
+        <label class="label">Takes <small>(she ranks them, best first)</small></label>
+        <div class="segment small" id="takes">
+          <button data-takes="1">1</button><button data-takes="2">2</button><button data-takes="3" class="on">3</button><button data-takes="4">4</button>
+        </div>
+      </div>
+
+      <div data-audio-panel="music" class="hidden">
+        <label class="label" for="musicPrompt">Style, instruments and mood</label>
+        <textarea id="musicPrompt" rows="4" maxlength="500" placeholder="Cozy fantasy tavern music, lute and soft hand drums, warm and relaxed"></textarea>
+        <div class="chips" data-fill="musicPrompt">
+          <button class="chip">epic orchestral boss battle, choir, pounding drums</button>
+          <button class="chip">chiptune platformer level theme, upbeat</button>
+          <button class="chip">dark ambient dungeon drone</button>
+          <button class="chip">lo-fi hip hop study beat, mellow piano</button>
+        </div>
+        <label class="label" for="lyrics">Lyrics <small>(leave empty for instrumental)</small></label>
+        <textarea id="lyrics" rows="4" maxlength="4000" placeholder="[verse]&#10;…&#10;[chorus]&#10;…"></textarea>
+        <label class="label">Length <small id="musicSecondsText">1:00</small></label>
+        <input type="range" id="musicSeconds" min="10" max="240" step="5" value="60">
+        <label class="label" for="bpm">Tempo <small>(BPM, optional)</small></label>
+        <input id="bpm" class="field" type="number" min="0" max="300" step="1" placeholder="auto">
+      </div>
+
+      <label class="label" for="audioName">Name <small>(optional)</small></label>
+      <input id="audioName" class="field" maxlength="80" placeholder="Castle door">
+      <button class="generate" data-generate="audio">Generate</button>
+      <p class="error" data-error="audio"></p>
+      <p class="hint">Sound effects: AudioLDM 2 · Music: ACE-Step 1.5 · both on this PC.</p>
+    </section>
+
+    <!-- ===== create: animations ===== -->
+    <section class="panel create hidden" data-for="animations">
+      <label class="label">Character <small>(a person or creature standing upright)</small></label>
+      <div class="pick-models" id="pickModels"></div>
+      <div class="drop slim" id="glbDrop" tabindex="0"><div class="drop-text"><b>…or drop a .glb character</b></div></div>
+      <input type="file" id="glbFile" accept=".glb" class="hidden">
+
+      <label class="label">Moves <small id="moveCount"></small></label>
+      <input id="moveSearch" class="field" placeholder="Find a move: walk, idle, dance…">
+      <div class="moves" id="moves"></div>
+      <label class="switch"><input type="checkbox" id="inPlace" checked><span></span> Walk and run on the spot <small>(for game controllers)</small></label>
+
+      <label class="label" for="animName">Name <small>(optional)</small></label>
+      <input id="animName" class="field" maxlength="80" placeholder="Knight">
+      <button class="generate" data-generate="animation">Rig &amp; animate</button>
+      <p class="error" data-error="animation"></p>
+      <p class="hint">Make-It-Animatable gives it a Mixamo skeleton; your Mixamo moves go on top. Hands are rigged as mittens.</p>
+    </section>
+
+    <!-- ===== create: pictures ===== -->
+    <section class="panel create hidden" data-for="pictures">
+      <div id="picLocked" class="pic-locked hidden">
+        <b>Pictures is locked</b>
+        <p>It holds Private Maeve's pictures, so on your phone it opens once Private Maeve is unlocked. Go back to the chat, switch to Private Maeve and enter your PIN, then come back.</p>
+        <a class="back-home" href="/">‹ Back to Maeve</a>
+      </div>
+      <div class="preset-row">
+        <select id="picPreset" class="field" title="Load a saved set of LoRAs, strengths and settings"><option value="">No preset</option></select>
+        <button class="ghost" id="presetSave" title="Save the settings below as a preset">Save</button>
+        <button class="ghost" id="presetDelete" title="Take this preset off the list (kept in custom/picture-presets-removed.json)">×</button>
+      </div>
+      <div class="tabs four" role="tablist">
+        <button class="tab active" data-pmode="text" role="tab" title="Draw a new picture from words">Text</button>
+        <button class="tab" data-pmode="image" role="tab" title="Redraw a picture you give her">Image</button>
+        <button class="tab" data-pmode="inpaint" role="tab" title="Redraw only the part you paint over">Inpaint</button>
+        <button class="tab" data-pmode="edit" role="tab" title="Change a picture by saying what to change">Edit</button>
+      </div>
+
+      <div class="pic-source hidden" id="picSource">
+        <div class="drop pic-drop" id="picDrop" tabindex="0">
+          <img alt="" class="hidden">
+          <div class="drop-text"><b>Drop a picture here</b><br>or click to choose, or paste one</div>
+        </div>
+        <div data-pshow="image">
+          <label class="label">Strength <small id="strengthText">0.60 · how much it changes</small></label>
+          <input type="range" id="strength" min="0.05" max="1" step="0.01" value="0.6">
+          <label class="switch" title="A depth map of your picture holds its pose and layout, so strength can go high"><input type="checkbox" id="keepPose"><span></span> Keep the pose and layout</label>
+          <div id="poseRow" class="hidden">
+            <label class="label">Pose hold <small id="poseText">0.60</small></label>
+            <input type="range" id="poseStrength" min="0.1" max="1" step="0.05" value="0.6">
+          </div>
+        </div>
+        <div data-pshow="inpaint">
+          <p class="hint">Paint over the part to redraw on the big picture in the middle. Everything else stays exactly as it is.</p>
+          <label class="label">Strength <small id="inpaintText">0.85</small></label>
+          <input type="range" id="inpaintStrength" min="0.5" max="1" step="0.01" value="0.85">
+        </div>
+        <div data-pshow="edit">
+          <div class="segment edit-kind" id="editKind">
+            <button data-ekind="general" class="on" title="General Edit: change things in this picture and keep the rest">Change this picture<small>outfit, light, colours, background</small></button>
+            <button data-ekind="identity" title="Identity Edit: the same person in a new scene, pose or outfit">Same person, new scene<small>restage who's in it</small></button>
+          </div>
+          <div id="sceneRow" class="hidden">
+            <label class="label">Scene picture <small>(optional: put the person into this place)</small></label>
+            <div class="drop slim" id="sceneDrop" tabindex="0"><div class="drop-text"><b>Drop a scene picture</b></div></div>
+            <input type="file" id="sceneFile" accept="image/*" class="hidden">
+          </div>
+          <label class="label">Edit strength <small id="editStrengthText">1.00</small></label>
+          <input type="range" id="editStrength" min="0.3" max="1.5" step="0.05" value="1">
+          <label class="label" title="How hard it holds on to the original picture's look (faces, colours)">Keep the original look <small id="refBoostText">1.00</small></label>
+          <input type="range" id="refBoost" min="0.5" max="2.5" step="0.05" value="1">
+          <p class="hint">Say what to change in plain words. Removing things works poorly with this fast model; Inpaint is better for that.</p>
+        </div>
+        <input type="file" id="picFile" accept="image/*" class="hidden">
+      </div>
+
+      <label class="label" for="picPrompt" id="picPromptLabel">Describe the picture</label>
+      <textarea id="picPrompt" rows="5"
+        placeholder="Golden hour on a cliffside garden above the sea, wildflowers, soft wind, cinematic light"></textarea>
+      <p class="hint hidden" id="picPromptCount"></p>
+
+      <div class="label-row">
+        <label class="label" title="One character at a time: their LoRA goes in and their trigger word starts the prompt. Maeve uses her own look, exactly as her chat pictures do.">Character</label>
+        <button type="button" class="ghost tiny each" data-each="character" title="One picture of every character, all in one group: same prompt, seed and settings, only the character changes">Generate each</button>
+      </div>
+      <div class="characters" id="charPick"></div>
+      <div class="segment small hidden" id="lookPick" title="This character's look: which trigger words start the prompt"></div>
+      <div id="charAdd">
+        <div class="drop slim" id="charDrop" tabindex="0" title="Drop a Krea 2 character LoRA (.safetensors). Maeve checks it, adds the character to this picker with its trigger word, then draws a portrait for its icon for you to approve. No internet needed."><div class="drop-text"><b>＋ Add a character</b> <small>drop a character LoRA here, or click</small></div></div>
+        <button type="button" class="ghost tiny hidden" id="iconDraw" title="Draw a portrait of this character with its trigger word, for its icon">Draw an icon</button>
+        <div id="iconReview" class="icon-review hidden">
+          <div class="icon-frame"><img id="iconImg" alt="" class="hidden"><div class="mini" id="iconBar"><i></i></div></div>
+          <div class="icon-side">
+            <p class="hint" id="iconText"></p>
+            <div class="lora-buttons"><button type="button" class="ghost" id="iconLater" title="Keep the letter for now; the portrait stays in the gallery">Later</button><button type="button" class="ghost" id="iconRetry" title="Draw another portrait with a new seed">Retry</button><button type="button" class="primary" id="iconApprove">Approve</button></div>
+          </div>
+        </div>
+      </div>
+      <div id="maeveStrengthRow">
+        <label class="label"><span id="charStrengthName">Maeve</span>'s LoRA strength <small id="maeveStrengthText">1.00</small></label>
+        <input type="range" id="maeveStrength" min="0" max="1.5" step="0.05" value="1">
+      </div>
+
+      <div id="cutRow">
+        <label class="label" title="The Cutifier LoRA: a softer, cuter face. Off unless you pick Yes.">Cutifier</label>
+        <div class="segment small" id="cutPick"><button data-cut="0" class="on">No</button><button data-cut="1">Yes</button></div>
+        <div id="cutStrengthRow" class="hidden">
+          <label class="label">Cutifier strength <small id="cutStrengthText">0.50</small></label>
+          <input type="range" id="cutStrength" min="0" max="1.5" step="0.05" value="0.5">
+        </div>
+      </div>
+      <div id="addonRows"></div>
+      <div id="loraAdd">
+        <div class="drop slim" id="loraDrop" tabindex="0" title="Drop a Krea 2 LoRA (.safetensors). Maeve checks what it is, installs it and adds it here as its own switch. No internet needed."><div class="drop-text"><b>＋ Add a LoRA</b> <small>drop a .safetensors file here, or click</small></div></div>
+        <input type="file" id="loraFile" accept=".safetensors" class="hidden">
+        <div id="loraForm" class="lora-form hidden">
+          <p class="hint" id="loraInfo"></p>
+          <label class="label" for="loraName">Name</label>
+          <input id="loraName" class="field" maxlength="40">
+          <label class="label">Add it as</label>
+          <div class="segment" id="loraMode">
+            <button type="button" data-lmode="toggle">Yes / No<small>one strength</small></button>
+            <button type="button" data-lmode="slider" class="on">Yes / No<small>+ slider</small></button>
+            <button type="button" data-lmode="style">Style<small>style pickers</small></button>
+            <button type="button" data-lmode="character">Character<small>character picker</small></button>
+          </div>
+          <label class="label"><span id="loraStrengthLabel">Starts at</span> <small id="loraStrengthText">0.80</small></label>
+          <input type="range" id="loraStrength" min="0" max="2" step="0.05" value="0.8">
+          <label class="label" for="loraTrigger">Trigger word <small id="loraTriggerHint">(added to the prompt when it's on; blank = none)</small></label>
+          <input id="loraTrigger" class="field" maxlength="120">
+          <div class="lora-buttons"><button type="button" class="ghost" id="loraCancel">Cancel</button><button type="button" class="primary" id="loraInstall">Install</button></div>
+        </div>
+        <p class="hint" id="loraStatus"></p>
+      </div>
+
+      <label class="label">Size <small id="sizeText">1024 × 1024</small></label>
+      <label class="switch slim-switch hidden" id="matchRow"><input type="checkbox" id="matchInput" checked><span></span> Same size as my picture</label>
+      <div class="presets" id="presets"></div>
+      <div class="custom-size" id="customSize">
+        <input id="picWidth" class="field" type="number" min="256" max="8192" step="16" value="1024" title="Width in pixels">
+        <button class="ghost" id="swapSize" title="Swap width and height">⇄</button>
+        <input id="picHeight" class="field" type="number" min="256" max="8192" step="16" value="1024" title="Height in pixels">
+      </div>
+
+      <label class="label" for="picStyle">Style</label>
+      <select id="picStyle" class="field"><option value="">None (photo)</option></select>
+
+      <div id="tfRow">
+        <div class="label-row">
+          <label class="label" title="TextFusion LoRAs make pictures follow the prompt more closely; each runs at 1.0">Prompt following <small>(TextFusion)</small></label>
+          <button type="button" class="ghost tiny each" data-each="textfusion" title="One picture at each prompt-following choice (Off, V1, V2, V3), all in one group: same prompt, seed and settings">Generate each</button>
+        </div>
+        <div class="segment small" id="tfPick"></div>
+      </div>
+
+      <label class="label">How many</label>
+      <div class="segment small" id="picCount">
+        <button data-count="1" class="on">1</button><button data-count="2">2</button><button data-count="4">4</button><button data-count="8">8</button>
+      </div>
+
+      <details class="fold" id="loraFold">
+        <summary>LoRAs <small id="loraCount"></small></summary>
+        <p class="hint">Stack extra LoRAs on top of the style, each with its own strength. New LoRA files in ComfyUI's loras folder show up here.</p>
+        <div id="loraRows"></div>
+        <button class="ghost add" id="addLora">+ Add a LoRA</button>
+      </details>
+
+      <details class="fold" id="advancedFold">
+        <summary>Advanced</summary>
+        <label class="label" for="picSeed">Seed <small>(empty = random)</small></label>
+        <div class="seed-row">
+          <input id="picSeed" class="field" type="number" min="0" max="4294967295" placeholder="random">
+          <button class="ghost" id="seedDice" title="Pick a random seed now">🎲</button>
+          <button class="ghost" id="seedLast" title="Use the seed of the picture on screen">↺</button>
+          <button class="ghost" id="seedClear" title="Back to random">✕</button>
+        </div>
+        <label class="label">Steps <small id="stepsText">8</small></label>
+        <input type="range" id="picSteps" min="1" max="60" step="1" value="8">
+        <label class="label">Guidance (CFG) <small id="cfgText">1.0</small></label>
+        <input type="range" id="picCfg" min="1" max="12" step="0.5" value="1">
+        <p class="hint" id="cfgHint">At 1.0 the turbo model runs at full speed and ignores the negative prompt. Above 1 the negative prompt works, and each picture takes about twice as long.</p>
+        <label class="label" for="picNegative">Negative prompt <small id="negativeState">(off at guidance 1.0)</small></label>
+        <textarea id="picNegative" rows="3" placeholder="blurry, extra fingers, watermark, text"></textarea>
+        <div class="two">
+          <div><label class="label" for="picSampler">Sampler</label><select id="picSampler" class="field"></select></div>
+          <div><label class="label" for="picScheduler">Scheduler</label><select id="picScheduler" class="field"></select></div>
+        </div>
+        <button class="ghost add" id="picDefaults" title="Steps 8, guidance 1, euler, simple: what chat pictures use">Back to Maeve's defaults</button>
+      </details>
+
+      <label class="label" for="picName">Name <small>(optional)</small></label>
+      <input id="picName" class="field" maxlength="80" placeholder="Cliffside garden">
+      <button class="generate" data-generate="picture">Generate</button>
+      <p class="error" data-error="picture"></p>
+      <p class="hint">Krea 2 on this PC, with Maeve's own LoRA and your styles. Ctrl+Enter generates.</p>
+    </section>
+
+    <!-- ===== create: video ===== -->
+    <section class="panel create hidden" data-for="videos">
+      <div id="vidLocked" class="pic-locked hidden">
+        <b>Video is locked</b>
+        <p>Its clips are made from Private Maeve's pictures, so on your phone it opens once Private Maeve is unlocked. Go back to the chat, switch to Private Maeve and enter your PIN, then come back.</p>
+        <a class="back-home" href="/">‹ Back to Maeve</a>
+      </div>
+      <div class="segment two-up" id="vidProfile" title="Whose pictures to start from, and which video folder the clip goes in">
+        <button data-vprof="personal" class="on">Personal</button><button data-vprof="professional">Professional</button>
+      </div>
+
+      <label class="label">Start picture <small id="vidSourceText">none yet</small></label>
+      <div class="drop vid-drop" id="vidDrop" tabindex="0">
+        <img alt="" class="hidden">
+        <div class="drop-text"><b>Drop a picture here</b><br>or click to choose, or paste one</div>
+      </div>
+      <div class="vid-source-buttons">
+        <button class="ghost" id="vidLatest" title="The newest picture Maeve or the Studio made">Use latest picture</button>
+        <button class="ghost" id="vidBrowse" title="Maeve's pictures and your Studio pictures">Pick from gallery</button>
+        <button class="ghost" id="vidUpload">Upload…</button>
+      </div>
+      <div class="vid-sources hidden" id="vidSources"></div>
+      <input type="file" id="vidFile" accept="image/*" class="hidden">
+
+      <label class="label" for="vidPrompt">Motion</label>
+      <textarea id="vidPrompt" rows="4"
+        placeholder="She smiles, tucks her hair behind her ear and looks into the camera. The camera stays still."></textarea>
+      <div class="chips" data-fill="vidPrompt">
+        <button class="chip">She smiles softly and blinks. The camera stays still.</button>
+        <button class="chip">She laughs and looks away, then back at the camera.</button>
+        <button class="chip">Slow camera push in toward her face.</button>
+        <button class="chip">Her hair moves gently in a breeze.</button>
+      </div>
+
+      <label class="label">Speed</label>
+      <div class="segment two-up" id="vidMode">
+        <button data-vmode="fast" class="on">Fast<small>~40 s per second of video</small></button>
+        <button data-vmode="quality">Quality<small>~2.5 min per second</small></button>
+      </div>
+
+      <label class="label">Length <small id="vidLengthText">5 s</small></label>
+      <input type="range" id="vidLength" min="2" max="60" step="1" value="5">
+
+      <label class="label" title="Maeve's own video LoRA keeps her face steady as she moves">Keep Maeve's face</label>
+      <div class="segment three-up" id="vidFace">
+        <button data-vface="auto" class="on" title="On for Maeve's pictures, off for others">Auto</button><button data-vface="on">On</button><button data-vface="off">Off</button>
+      </div>
+
+      <label class="label" for="vidSeed">Seed <small>(empty = random)</small></label>
+      <div class="seed-row">
+        <input id="vidSeed" class="field" type="number" min="0" max="4294967295" placeholder="random">
+        <button class="ghost" id="vidSeedDice" title="Pick a random seed now">🎲</button>
+        <button class="ghost" id="vidSeedLast" title="Use the seed of the clip on screen">↺</button>
+        <button class="ghost" id="vidSeedClear" title="Back to random">✕</button>
+      </div>
+
+      <label class="label" for="vidName">Name <small>(optional)</small></label>
+      <input id="vidName" class="field" maxlength="80" placeholder="Smile at the camera">
+      <button class="generate" data-generate="video">Make video</button>
+      <p class="error" data-error="video"></p>
+      <p class="hint" id="vidHint">Wan 2.2 with SVI 2.0 Pro on this PC, the engine behind her chat videos · 832 × 480, 16 fps. Ctrl+Enter makes it.</p>
+    </section>
+
+    <!-- ===== create: train a LoRA (Dec 11) ===== -->
+    <section class="panel create hidden" data-for="train">
+      <div id="trainLocked" class="pic-locked hidden">
+        <b>Train is locked</b>
+        <p>Training pictures may be Private Maeve's, so on your phone it opens once Private Maeve is unlocked.</p>
+        <a class="back-home" href="/">‹ Back to Maeve</a>
+      </div>
+      <div id="trainForm">
+        <label class="label">What is she learning?</label>
+        <div class="segment" id="trainKind">
+          <button data-tk="character" class="on" title="A person or character: the LoRA learns who they are">Character</button>
+          <button data-tk="style" title="An art style: the LoRA learns how pictures look">Style</button>
+          <button data-tk="addon" title="Anything else (a look, outfit or concept): a Yes/No switch with a slider">Add-on</button>
+        </div>
+        <p class="hint" id="trainKindHint"></p>
+
+        <label class="label">Pictures <small id="trainCount">(15 to 30 is best)</small></label>
+        <div class="drop slim-tall" id="trainDrop" tabindex="0"><div class="drop-text"><b>Drop pictures or a folder here</b><br><small>or click to pick several at once</small></div></div>
+        <input type="file" id="trainFiles" accept="image/*" multiple class="hidden">
+        <div class="train-thumbs" id="trainThumbs"></div>
+        <button class="link hidden" id="trainClear">Clear all pictures</button>
+
+        <label class="label" for="trainName">Name</label>
+        <input id="trainName" class="field" maxlength="40" placeholder="Lyra">
+        <label class="label" for="trainTrigger">Trigger word <small>(she puts it in prompts for you)</small></label>
+        <input id="trainTrigger" class="field" maxlength="40" placeholder="lyrachar">
+
+        <label class="label">How long</label>
+        <div class="segment" id="trainLevel">
+          <button data-tl="quick">Quick<small id="tlQuick"></small></button>
+          <button data-tl="normal" class="on">Normal<small id="tlNormal"></small></button>
+          <button data-tl="strong">Strong<small id="tlStrong"></small></button>
+        </div>
+        <label class="label">Graphics card <small id="trainGpu"></small></label>
+        <div class="segment two-up" id="trainPreset">
+          <button data-tp="pc" title="Keeps more of the model on the GPU: fastest on 16 GB cards">This PC (16 GB)</button>
+          <button data-tp="low" title="Keeps the model in RAM and streams it to the GPU: for 8 GB laptop cards (slower)">Low VRAM (8 GB)</button>
+        </div>
+
+        <details class="fold">
+          <summary>More</summary>
+          <label class="label" for="trainNotes">Notes for her captions <small>(optional)</small></label>
+          <input id="trainNotes" class="field" maxlength="400" placeholder="She always wears a red scarf">
+          <label class="label" for="trainStrength">Strength when used <small id="trainStrengthText">1.00</small></label>
+          <input id="trainStrength" type="range" min="0.1" max="1.5" step="0.05" value="1">
+        </details>
+
+        <button class="generate" data-generate="training">Train</button>
+        <p class="error" data-error="training"></p>
+        <p class="hint">Runs on this PC, offline. Maeve captions each picture herself, trains a Krea 2 LoRA, installs it, then makes two test pictures in Pictures. Her chat and picture-making wait while she trains.</p>
+      </div>
+    </section>
+
+    <!-- ===== viewport ===== -->
+    <section class="stage">
+      <canvas id="view"></canvas>
+      <div class="stage-title" id="stageTitle">Nothing selected</div>
+      <div class="stage-actions hidden" id="actions">
+        <span data-show="model"><button data-act="tidy" title="One object, standing on the ground, real size, lighter mesh">Tidy for games</button></span>
+        <span data-show="model"><button data-act="repaint" title="Repaint its texture in one of your picture styles">Repaint in a style</button></span>
+        <span data-show="model"><button data-act="animate" title="Give it a skeleton and moves">Animate</button></span>
+        <span data-show="model animation"><button data-act="show" title="Open it in Maeve's 3D view beside her">Show Maeve</button></span>
+        <span data-show="picture" class="pic-acts">
+          <button data-pact="upscale2" title="Real-ESRGAN, twice the size">Upscale 2×</button>
+          <button data-pact="upscale4" title="Real-ESRGAN, four times the size">4×</button>
+          <button data-pact="touchup" data-needs-maeve title="Redraw Maeve's face and hair so they're exactly hers">Touch up face &amp; hair</button>
+          <button data-pact="input" title="Start an Image-to-image from this picture">Use as input</button>
+          <button data-pact="inpaint" title="Paint over a part of this picture to redraw it">Inpaint</button>
+          <button data-pact="edit" title="Change this picture by saying what to change">Edit</button>
+          <button data-pact="reuse" title="Put this picture's prompt and settings back in the panel">Reuse settings</button>
+        </span>
+        <span data-show="video" class="pic-acts">
+          <button data-vact="extend" title="Start a new clip from where this one ends">Use last frame as new start picture</button>
+          <button data-vact="reuse" title="Put this clip's motion and settings back in the panel">Reuse settings</button>
+        </span>
+        <button data-act="folder" class="pc-only">Open folder</button>
+        <a id="download" download>Download</a>
+        <a id="downloadFbx" download data-show="animation">.fbx</a>
+        <button data-act="again" title="Make another take of the same thing">Remake</button>
+      </div>
+      <div class="picture-stage hidden" id="pictureStage">
+        <div class="pic-view" id="picView"><img id="picMain" alt=""></div>
+        <div class="pic-editor hidden" id="picEditor">
+          <div class="pic-paint" id="picPaint"><img id="paintImage" alt=""><canvas id="paintCanvas"></canvas></div>
+          <div class="paint-tools">
+            <button class="ghost on" id="brushTool" title="Paint the area to redraw">🖌 Brush</button>
+            <button class="ghost" id="eraseTool" title="Take paint away">⌫ Eraser</button>
+            <label>Size <input type="range" id="brushSize" min="4" max="200" value="48"></label>
+            <button class="ghost" id="paintUndo" title="Undo (Ctrl+Z)">↶ Undo</button>
+            <button class="ghost" id="paintClear">Clear</button>
+            <button class="ghost" id="paintInvert" title="Swap painted and unpainted">Invert</button>
+          </div>
+        </div>
+        <div class="pic-strip" id="picStrip"></div>
+        <div class="pic-meta" id="picMeta"></div>
+      </div>
+      <div class="train-stage hidden" id="trainStage">
+        <div class="train-info" id="trainInfo"></div>
+        <div class="train-buttons" id="trainButtons">
+          <button class="ghost" id="trainTests">See the test pictures</button>
+          <button class="ghost" id="trainUse">Use it in Pictures</button>
+        </div>
+        <div class="train-grid" id="trainGrid"></div>
+      </div>
+      <div class="video-stage hidden" id="videoStage">
+        <div class="vid-view"><video id="vidMain" controls playsinline loop muted preload="metadata"></video></div>
+        <div class="vid-prompt" id="vidPromptShown"></div>
+        <div class="pic-meta" id="vidMeta"></div>
+      </div>
+      <div class="empty" id="empty">
+        <div class="glyph">◇</div>
+        <p id="emptyText">Describe something or drop a picture,<br>and it shows up here as a 3D model.</p>
+      </div>
+
+      <div class="sound-stage hidden" id="soundStage">
+        <div class="disc" id="disc"><span>♪</span></div>
+        <canvas id="wave" width="900" height="160"></canvas>
+        <div class="player">
+          <button id="play" class="round">▶</button>
+          <input type="range" id="seek" min="0" max="1000" value="0">
+          <span id="time">0:00</span>
+        </div>
+        <div class="takes" id="takeList"></div>
+        <div class="sound-meta" id="soundMeta"></div>
+      </div>
+
+      <div class="progress hidden" id="progress">
+        <img id="concept" alt="" class="hidden">
+        <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="track"/><circle cx="60" cy="60" r="52" class="bar" id="ringBar"/></svg><span id="percent">0%</span></div>
+        <p id="stageText">Waiting its turn</p>
+        <button class="ghost" id="stop">Stop</button>
+      </div>
+      <div class="toolbar" id="toolbar">
+        <select id="clip" class="hidden" title="Which move to play"></select>
+        <button id="pause" class="hidden" title="Pause or play the move">❚❚</button>
+        <span class="sep hidden" id="clipSep"></span>
+        <button data-look="textured" class="on">Textured</button>
+        <button data-look="clay">Clay</button>
+        <button data-look="wire">Wireframe</button>
+        <span class="sep"></span>
+        <button id="spin" class="on" title="Turntable">⟳ Spin</button>
+        <button id="reset" title="Reset the camera">⌂</button>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="tag-row hidden" id="tagRow">
+        <span class="tag-label">Tags</span>
+        <div class="tag-list" id="tagList"></div>
+        <input id="tagInput" placeholder="add tag" maxlength="30">
+      </div>
+    </section>
+
+    <!-- ===== library ===== -->
+    <button id="libraryOpen" class="library-open hidden" title="Show the gallery">❮ Gallery</button>
+    <section class="panel library">
+      <div class="library-head"><h2 id="libraryTitle">My models</h2>
+        <div class="library-tools"><span id="count"></span>
+          <button id="selectMode" class="ghost tiny" title="Pick several to save, archive or delete">Select</button>
+          <button id="libraryClose" class="ghost tiny" title="Hide the gallery">❯</button></div></div>
+      <div id="bulkBar" class="bulk-bar hidden">
+        <div class="bulk-top"><b id="bulkCount">0 selected</b><button id="bulkAll" class="link">Select all</button><button id="bulkNone" class="link">Clear</button></div>
+        <div class="bulk-actions">
+          <button id="bulkSave" class="ghost tiny" title="Copy the pictures into a folder you choose"><span class="pc-only">Save to…</span><span class="phone-only">Download</span></button>
+          <button id="bulkArchive" class="ghost tiny" title="Move to the archive folder (outputs/…/.removed); nothing is deleted">Archive</button>
+          <button id="bulkDelete" class="ghost tiny danger" title="Send to the Windows Recycle Bin">Delete</button>
+          <button id="bulkDone" class="ghost tiny">Done</button></div>
+        <div id="bulkNote" class="bulk-note"></div>
+      </div>
+      <input id="search" class="field search" placeholder="Search names and tags">
+      <div class="cards" id="cards"></div>
+    </section>
+  </main>
+
+  <dialog id="tidyDialog">
+    <form method="dialog">
+      <h3>Tidy for games</h3>
+      <p>Makes one clean object standing on the ground at the centre, with the faces pointing the right way. The original stays as it is.</p>
+      <label class="label" for="height">Height in metres <small>(0 keeps its size)</small></label>
+      <input id="height" class="field" type="number" min="0" step="0.1" value="1">
+      <label class="label" for="faces">Most faces <small>(0 keeps them all)</small></label>
+      <input id="faces" class="field" type="number" min="0" step="1000" value="20000">
+      <div class="dialog-buttons"><button value="cancel" class="ghost">Cancel</button><button value="ok" class="primary">Tidy it</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="repaintDialog">
+    <form method="dialog">
+      <h3>Repaint in a style</h3>
+      <p>Maeve redraws the model's picture in one of your saved picture styles, then paints that onto the same shape. The original stays as it is.</p>
+      <label class="label" for="styleSelect">Style</label>
+      <select id="styleSelect" class="field"></select>
+      <label class="label">Quality</label>
+      <div class="segment small" id="repaintQuality">
+        <button data-rq="balanced" class="on">Balanced</button><button data-rq="hyper">4K texture</button>
+      </div>
+      <div class="dialog-buttons"><button value="cancel" class="ghost">Cancel</button><button value="ok" class="primary">Repaint</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

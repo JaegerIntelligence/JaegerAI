@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#150a17">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Maeve">
+<title>Maeve</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body class="professional">
+<div id="app">
+
+  <!-- sign in -->
+  <section id="login" class="screen hidden">
+    <div class="login-card">
+      <img class="login-core" src="/core.png" alt="">
+      <h1>Maeve</h1>
+      <p>Type the code from the <b>Phone</b> page on your PC (Maeve Hub &rsaquo; Phone).</p>
+      <input id="loginCode" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false"
+             placeholder="XXXX-XXXX-XXXX" maxlength="16">
+      <button id="loginGo" class="primary">Sign in</button>
+      <div id="loginNote" class="note"></div>
+    </div>
+  </section>
+
+  <!-- the chat -->
+  <section id="main" class="screen hidden">
+    <header class="top">
+      <button id="chatsBtn" class="icon" aria-label="Chats">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      </button>
+      <div id="who" class="who" title="Maeve">
+        <div class="avatar"><img id="avatar" src="/core.png" alt=""><span class="halo"></span></div>
+        <div class="who-text">
+          <div id="whoName" class="who-name">Maeve</div>
+          <div id="whoState" class="who-state">Online on your PC</div>
+        </div>
+      </div>
+      <button id="picsBtn" class="icon" aria-label="Pictures">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>
+      </button>
+      <button id="musicBtn" class="icon" aria-label="Music">
+        <svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>
+      </button>
+      <button id="moreBtn" class="icon" aria-label="More">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="12" cy="19" r="1.3"/></svg>
+      </button>
+    </header>
+
+    <div id="transcript" class="transcript">
+      <div id="welcome" class="welcome">
+        <img id="welcomeArt" class="welcome-core" src="/core.png" alt="">
+        <div class="welcome-title">What can I do for you?</div>
+        <div class="chips">
+          <button class="chip" data-text="What's on my plate today?">Plan my day</button>
+          <button class="chip" data-text="Make me a picture of ">Make a picture</button>
+          <button class="chip" data-text="Play some music">Play music</button>
+          <button class="chip" data-text="Help me write ">Help me write</button>
+        </div>
+      </div>
+      <div id="messages"></div>
+      <div id="live" class="msg maeve live hidden">
+        <div class="bubble"><div id="liveText" class="text"></div><div id="liveStatus" class="status"><span class="dots"><i></i><i></i><i></i></span><span id="liveStatusText">Maeve is thinking…</span></div></div>
+      </div>
+    </div>
+
+    <div id="miniPlayer" class="mini-player hidden">
+      <img id="mpArt" alt="">
+      <div class="mp-text"><div id="mpTitle"></div><div id="mpArtist"></div></div>
+      <button id="mpPlay" class="icon" aria-label="Play or pause"></button>
+      <button id="mpNext" class="icon" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M6 5l9 7-9 7zM18 5v14"/></svg></button>
+      <div class="mp-progress"><div id="mpBar"></div></div>
+    </div>
+
+    <footer class="composer">
+      <div class="composer-tools"><label id="stylePill" class="style-pill"><span id="styleLabel">Style</span> ▾<select id="styleSelect" aria-label="Picture style"></select></label></div>
+      <div id="attachPreview" class="attach-preview hidden"><img id="attachImg" alt=""><button id="attachClear" aria-label="Remove">✕</button></div>
+      <div id="refModes" class="ref-modes hidden">
+        <button data-mode="" class="on">Ask about it</button><button data-mode="photo">Recreate with Maeve</button><button data-mode="video">Recreate + animate</button>
+      </div>
+      <input id="motionInput" class="motion-input hidden" placeholder="Motion (optional): leave blank for gentle, natural movement">
+      <div class="composer-row">
+        <button id="attachBtn" class="icon soft" aria-label="Add a photo">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <textarea id="input" rows="1" placeholder="Message Maeve…" enterkeyhint="send"></textarea>
+        <button id="micBtn" class="icon soft" aria-label="Talk">
+          <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+        </button>
+        <button id="sendBtn" class="send" aria-label="Send">
+          <svg class="go" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+          <svg class="stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/></svg>
+        </button>
+      </div>
+      <input id="fileInput" type="file" accept="image/*" hidden>
+    </footer>
+  </section>
+
+  <!-- chats drawer -->
+  <aside id="drawer" class="drawer hidden">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <span>Chats</span>
+        <button id="newChat" class="pill">New chat</button>
+      </div>
+      <input id="chatSearch" class="search" placeholder="Search chats">
+      <div id="chatList" class="chat-list"></div>
+    </div>
+    <div class="scrim" data-close="drawer"></div>
+  </aside>
+
+  <!-- more menu -->
+  <div id="menu" class="menu hidden">
+    <a class="menu-app" href="/tales/"><img src="/tales/icons/icon-32.png" alt=""> Maeve Tales <small>story RPG</small></a>
+    <a class="menu-app" href="/studio/#pictures"><img src="/studio/icons/icon-32.png" alt=""> Picture Studio <small>full-control pictures</small></a>
+    <a class="menu-app" href="/studio/#videos"><img src="/studio/icons/icon-32.png" alt=""> Video Studio <small>animate a picture</small></a>
+    <a class="menu-app" href="/studio/"><img src="/studio/icons/icon-32.png" alt=""> Maeve Studio <small>3D, music, sounds</small></a>
+    <div class="menu-sep"></div>
+    <button id="speakToggle">Read replies aloud: <b>off</b></button>
+    <button id="lockBtn" class="hidden">Lock Private Maeve</button>
+    <button id="signOut">Sign out of this phone</button>
+    <div class="menu-note" id="menuNote">Maeve runs on your PC. Keep it on with Maeve or the Hub open.</div>
+  </div>
+
+  <!-- pictures -->
+  <section id="pictures" class="sheet hidden">
+    <header class="sheet-head"><button class="icon back" data-close="pictures"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span id="picsTitle">Her pictures</span><span></span></header>
+    <div id="grid" class="grid"></div>
+    <div id="gridMore" class="note center"></div>
+  </section>
+
+  <!-- music -->
+  <section id="music" class="sheet hidden">
+    <header class="sheet-head"><button class="icon back" data-close="music"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span>Maeve Music</span><span></span></header>
+    <div class="music-tabs">
+      <button data-tab="albums" class="on">Albums</button><button data-tab="songs">Songs</button><button data-tab="playlists">Playlists</button>
+    </div>
+    <input id="musicSearch" class="search" placeholder="Search your music">
+    <div id="musicList" class="music-list"></div>
+  </section>
+
+  <!-- now playing -->
+  <section id="now" class="sheet now hidden">
+    <header class="sheet-head"><button class="icon back" data-close="now"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><span>Now playing</span><button id="lyricsBtn" class="pill">Lyrics</button></header>
+    <div class="now-body">
+      <img id="nowArt" class="now-art" alt="">
+      <div id="lyrics" class="lyrics hidden"></div>
+      <div id="nowTitle" class="now-title"></div>
+      <div id="nowArtist" class="now-artist"></div>
+      <input id="seek" type="range" min="0" max="1000" value="0">
+      <div class="times"><span id="tNow">0:00</span><span id="tAll">0:00</span></div>
+      <div class="controls">
+        <button id="shuffleBtn" class="icon" aria-label="Shuffle"><svg viewBox="0 0 24 24"><path d="M4 7h3c5 0 5 10 10 10h3M4 17h3c2 0 3-1.5 4-3M14 8.5c1-1 2-1.5 3-1.5h3M18 4l3 3-3 3M18 14l3 3-3 3"/></svg></button>
+        <button id="prevBtn" class="icon" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M18 5l-9 7 9 7zM6 5v14"/></svg></button>
+        <button id="playBtn" class="play" aria-label="Play or pause"></button>
+        <button id="nextBtn" class="icon" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M6 5l9 7-9 7zM18 5v14"/></svg></button>
+        <button id="repeatBtn" class="icon" aria-label="Repeat"><svg viewBox="0 0 24 24"><path d="M17 2l3 3-3 3M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3M20 13v2a4 4 0 0 1-4 4H4"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- picture viewer -->
+  <div id="viewer" class="viewer hidden">
+    <img id="viewerImg" alt="">
+    <video id="viewerVideo" controls playsinline class="hidden"></video>
+    <div class="viewer-bar">
+      <button id="viewerClose" class="pill">Close</button>
+      <a id="viewerSave" class="pill" download>Save</a>
+      <button id="viewerShare" class="pill">Share</button>
+    </div>
+  </div>
+
+  <!-- Secret PIN -->
+  <div id="pinPad" class="pin hidden">
+    <div class="pin-card">
+      <div class="pin-title">Private Maeve</div>
+      <div id="pinDots" class="pin-dots"></div>
+      <div id="pinNote" class="note center"></div>
+      <div class="pin-keys">
+        <button>1</button><button>2</button><button>3</button><button>4</button><button>5</button><button>6</button>
+        <button>7</button><button>8</button><button>9</button><button data-k="cancel">✕</button><button>0</button><button data-k="ok">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+</div>
+<audio id="player" preload="auto"></audio>
+<audio id="voice" preload="auto"></audio>
+<script src="/app.js"></script>
+</body>
+</html>

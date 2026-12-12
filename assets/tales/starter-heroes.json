@@ -1,0 +1,1295 @@
+[
+  {
+    "name": "Seren Vale",
+    "pronouns": "she/her",
+    "genre": "Fantasy",
+    "concept": "A disgraced knight who still talks to her broken sword",
+    "appearance": "Tall, lean woman in her late twenties, sharp jaw, storm-grey eyes, short ash-blonde hair with one braid behind the ear, a thin scar through the left eyebrow, dented silver plate armour over a deep plum surcoat, a snapped longsword on her hip.",
+    "backstory": "Seren was the youngest knight of the Silver Vigil until she refused an order to burn a village. Stripped of rank, she kept the sword that shattered when she broke it across the captain's shield. She swears it still answers her.",
+    "attributes": {
+      "Strength": "Good",
+      "Agility": "Fair",
+      "Endurance": "Good",
+      "Reasoning": "Fair",
+      "Perception": "Fair",
+      "Willpower": "Great",
+      "Charm": "Mediocre"
+    },
+    "skills": [
+      {
+        "name": "Swordplay",
+        "level": "Great"
+      },
+      {
+        "name": "Riding",
+        "level": "Good"
+      },
+      {
+        "name": "Intimidation",
+        "level": "Good"
+      },
+      {
+        "name": "Knightly Lore",
+        "level": "Fair"
+      },
+      {
+        "name": "Field Medicine",
+        "level": "Mediocre"
+      }
+    ],
+    "gifts": [
+      "Unbreakable resolve",
+      "Voice of command"
+    ],
+    "faults": [
+      "Refuses to back down",
+      "Outcast from the order"
+    ],
+    "equipment": [
+      "Broken longsword",
+      "Dented plate armour",
+      "Old warhorse named Ash"
+    ],
+    "inventory": [
+      "Wax-sealed letter of dismissal",
+      "Flint and tinder",
+      "Three silver marks"
+    ]
+  },
+  {
+    "name": "Kit Morrow",
+    "pronouns": "he/him",
+    "genre": "Modern",
+    "concept": "A late-night radio host who hears messages in the static",
+    "appearance": "Wiry man in his thirties, warm brown skin, tired dark eyes behind round tortoiseshell glasses, close-cropped black hair, stubble, an oversized mustard corduroy jacket over a faded band T-shirt, big studio headphones around his neck.",
+    "backstory": "Kit hosts The Small Hours on a tiny college station. Three weeks ago a caller who died in 1994 phoned in a song request. Since then the static between stations has started saying his name.",
+    "attributes": {
+      "Strength": "Mediocre",
+      "Agility": "Fair",
+      "Endurance": "Fair",
+      "Reasoning": "Good",
+      "Perception": "Great",
+      "Willpower": "Fair",
+      "Charm": "Good"
+    },
+    "skills": [
+      {
+        "name": "Electronics",
+        "level": "Great"
+      },
+      {
+        "name": "Persuasion",
+        "level": "Good"
+      },
+      {
+        "name": "Research",
+        "level": "Good"
+      },
+      {
+        "name": "Music Lore",
+        "level": "Good"
+      },
+      {
+        "name": "Driving",
+        "level": "Fair"
+      }
+    ],
+    "gifts": [
+      "Perfect pitch",
+      "Everybody's friend at 3 a.m."
+    ],
+    "faults": [
+      "Insomniac",
+      "Can't leave a mystery alone"
+    ],
+    "equipment": [
+      "Portable shortwave radio",
+      "Beat-up hatchback"
+    ],
+    "inventory": [
+      "Station keycard",
+      "Notebook of caller transcripts",
+      "Cold coffee"
+    ]
+  },
+  {
+    "name": "Nova-7",
+    "pronouns": "they/them",
+    "genre": "Science Fiction",
+    "concept": "A salvage android who woke up with someone else's memories",
+    "appearance": "Slender android with pearl-white ceramic plating scuffed at the joints, a glowing cyan seam along the jaw and collarbones, featureless smooth face with two soft cyan optical lenses, wearing a patched orange salvage-crew jacket with a faded hull number 7 on the back.",
+    "backstory": "Nova-7 cut wrecks apart for scrap in the Ceres belt until a crash rebooted them with a pilot's memories of a family they never had. They want to know whose life they're remembering, and who erased it.",
+    "attributes": {
+      "Strength": "Good",
+      "Agility": "Fair",
+      "Endurance": "Great",
+      "Reasoning": "Good",
+      "Perception": "Good",
+      "Willpower": "Fair",
+      "Charm": "Poor"
+    },
+    "skills": [
+      {
+        "name": "Salvage",
+        "level": "Great"
+      },
+      {
+        "name": "Zero-G Movement",
+        "level": "Good"
+      },
+      {
+        "name": "Hacking",
+        "level": "Good"
+      },
+      {
+        "name": "Piloting",
+        "level": "Fair"
+      },
+      {
+        "name": "Starship Repair",
+        "level": "Good"
+      }
+    ],
+    "gifts": [
+      "Doesn't need air",
+      "Built-in cutting torch"
+    ],
+    "faults": [
+      "Takes everything literally",
+      "Owned by a salvage company"
+    ],
+    "equipment": [
+      "Plasma cutter",
+      "Mag boots",
+      "Tether reel"
+    ],
+    "inventory": [
+      "Memory chip with a stranger's photo",
+      "Salvage tags",
+      "Ration of coolant"
+    ]
+  },
+  {
+    "name": "Lin Shu",
+    "pronouns": "she/her",
+    "genre": "Martial Arts",
+    "concept": "A teahouse waitress secretly trained by the last master of a forbidden style",
+    "appearance": "Lithe, quick woman in her mid-twenties with a strong, graceful face, bright black eyes, long black hair tied in a high ponytail with a red cord, a simple sea-green cotton tunic and trousers with rolled sleeves, cloth shoes, a jade bead bracelet on her right wrist.",
+    "backstory": "Lin pours tea by day at the Willow Bridge teahouse. By night old Master Gao taught her the Drunken Crane style, banned by the governor. Gao vanished last week, leaving only his teacup, still warm.",
+    "attributes": {
+      "Strength": "Fair",
+      "Agility": "Great",
+      "Endurance": "Fair",
+      "Reasoning": "Fair",
+      "Perception": "Good",
+      "Willpower": "Good",
+      "Charm": "Good"
+    },
+    "skills": [
+      {
+        "name": "Drunken Crane Kung Fu",
+        "level": "Great"
+      },
+      {
+        "name": "Acrobatics",
+        "level": "Good"
+      },
+      {
+        "name": "Tea Ceremony",
+        "level": "Good"
+      },
+      {
+        "name": "Gossip",
+        "level": "Good"
+      },
+      {
+        "name": "Stealth",
+        "level": "Fair"
+      }
+    ],
+    "gifts": [
+      "Light as a feather",
+      "Nobody notices the waitress"
+    ],
+    "faults": [
+      "Quick tempered",
+      "Fiercely loyal to her master"
+    ],
+    "equipment": [
+      "Iron teapot (heavier than it looks)"
+    ],
+    "inventory": [
+      "Master Gao's teacup",
+      "A few copper coins",
+      "Apron with hidden pocket"
+    ]
+  },
+  {
+    "name": "Captain Ember",
+    "pronouns": "he/him",
+    "genre": "Superheroes",
+    "concept": "A retired hero dragged back into the cape for one last city-wide crisis",
+    "appearance": "Broad, greying man in his fifties, weathered tan face, salt-and-pepper beard, kind amber eyes that glow faintly when he uses his power, a faded crimson and gold suit with a flame emblem, a worn brown leather jacket over it.",
+    "backstory": "Captain Ember protected Harbor City for twenty years before his flames started burning out. He runs a diner now. When the new heroes started disappearing, the city's old radio called him by name.",
+    "attributes": {
+      "Strength": "Good",
+      "Agility": "Mediocre",
+      "Endurance": "Good",
+      "Reasoning": "Fair",
+      "Perception": "Good",
+      "Willpower": "Great",
+      "Charm": "Good"
+    },
+    "skills": [
+      {
+        "name": "Flame Control",
+        "level": "Great"
+      },
+      {
+        "name": "Brawling",
+        "level": "Good"
+      },
+      {
+        "name": "Leadership",
+        "level": "Good"
+      },
+      {
+        "name": "Cooking",
+        "level": "Good"
+      },
+      {
+        "name": "City Streets",
+        "level": "Fair"
+      }
+    ],
+    "gifts": [
+      "Fireproof",
+      "Every cop in the city knows him"
+    ],
+    "faults": [
+      "His powers are fading",
+      "Bad knee"
+    ],
+    "equipment": [
+      "Old hero suit",
+      "Diner spatula"
+    ],
+    "inventory": [
+      "Signal radio",
+      "Photo of the old team",
+      "Keys to the diner"
+    ]
+  },
+  {
+    "name": "Rook",
+    "pronouns": "she/her",
+    "genre": "Sword-and-Sorcery",
+    "concept": "A thief who stole a demon's name and now it wants it back",
+    "appearance": "Lean, sharp-eyed woman with olive skin, dark kohl around green eyes, a shaved undercut with a long black braid, a black hooded leather jerkin, bare scarred arms covered in faint glowing red sigils, a curved dagger at each hip.",
+    "backstory": "Rook robbed the wrong tomb and took a clay tablet with a demon's true name on it. Now she can command it, a little, and it follows her everywhere, whispering offers.",
+    "attributes": {
+      "Strength": "Fair",
+      "Agility": "Great",
+      "Endurance": "Fair",
+      "Reasoning": "Good",
+      "Perception": "Good",
+      "Willpower": "Fair",
+      "Charm": "Fair"
+    },
+    "skills": [
+      {
+        "name": "Thievery",
+        "level": "Great"
+      },
+      {
+        "name": "Knife Fighting",
+        "level": "Good"
+      },
+      {
+        "name": "Climbing",
+        "level": "Good"
+      },
+      {
+        "name": "Forbidden Lore",
+        "level": "Fair"
+      },
+      {
+        "name": "Lying",
+        "level": "Good"
+      }
+    ],
+    "gifts": [
+      "Command the demon (once a scene)",
+      "Cat's balance"
+    ],
+    "faults": [
+      "Greedy",
+      "Hunted by the demon's cult"
+    ],
+    "equipment": [
+      "Twin curved daggers",
+      "Lockpicks",
+      "Grappling hook"
+    ],
+    "inventory": [
+      "Clay name-tablet",
+      "Stolen ruby",
+      "Waterskin"
+    ]
+  },
+  {
+    "name": "Haruto Sato",
+    "pronouns": "he/him",
+    "genre": "Isekai",
+    "concept": "An overworked office worker reborn with a cheat skill that lets him copy any skill he sees once",
+    "appearance": "Lean man in his late twenties, pale skin, messy short black hair, tired dark brown eyes, a faint smile, wearing a plain white linen shirt, brown leather vest, dark trousers and worn travel boots, a beginner's short sword on his hip and a cheap copper adventurer's tag on a cord around his neck.",
+    "backstory": "On Earth, Haruto Sato was a 29-year-old systems engineer who hadn't taken a day off in three years, until he stepped in front of a delivery truck to save a schoolgirl. He woke in a white void where a sleepy goddess apologised for the paperwork error and sent him to the world of Elvaria in a fresh, healthy body of a twenty-five-year-old man, with one blessing. Now he stands at the gates of the frontier town of Riverhold with three silver coins and a status window only he can see.",
+    "attributes": {
+      "Strength": "Fair",
+      "Agility": "Good",
+      "Endurance": "Mediocre",
+      "Reasoning": "Great",
+      "Perception": "Good",
+      "Willpower": "Good",
+      "Charm": "Fair"
+    },
+    "skills": [
+      {
+        "name": "Analysis",
+        "level": "Great"
+      },
+      {
+        "name": "Swordplay",
+        "level": "Fair"
+      },
+      {
+        "name": "Earth Knowledge",
+        "level": "Good"
+      },
+      {
+        "name": "Negotiation",
+        "level": "Good"
+      },
+      {
+        "name": "Mana Control",
+        "level": "Mediocre"
+      }
+    ],
+    "gifts": [
+      "Cheat skill [Mirror Learning]: copies a skill after seeing it used once, at its lowest level",
+      "Status window only he can see"
+    ],
+    "faults": [
+      "Workaholic: can't say no to a request",
+      "Has no idea how this world's customs work"
+    ],
+    "equipment": [
+      "Beginner's short sword",
+      "Copper F-rank adventurer's tag"
+    ],
+    "inventory": [
+      "A dead smartphone from Earth",
+      "Three silver coins",
+      "A goddess's crumpled apology note"
+    ]
+  },
+  {
+    "name": "Bram Thistlewood",
+    "pronouns": "he/him",
+    "genre": "Fantasy",
+    "concept": "A hedge-wizard beekeeper whose bees whisper secrets to him",
+    "appearance": "Stocky, round-faced man in his forties with ruddy cheeks, a bushy chestnut beard with honey-gold streaks, kind hazel eyes, a patched moss-green wool cloak over a cream linen shirt, a wide-brimmed straw hat with a veil tucked up, and a smoking brass bee-smoker hanging from his belt.",
+    "backstory": "Bram keeps forty hives at the edge of Fernhollow and has never left the valley. When his queen bees all fled east on the same night, they left a message spelled in honeycomb: the Old Wood is waking. Someone has to follow them.",
+    "attributes": {
+      "Strength": "Fair",
+      "Agility": "Mediocre",
+      "Endurance": "Good",
+      "Reasoning": "Good",
+      "Perception": "Great",
+      "Willpower": "Fair",
+      "Charm": "Good"
+    },
+    "skills": [
+      {
+        "name": "Hedge Magic",
+        "level": "Good"
+      },
+      {
+        "name": "Beekeeping",
+        "level": "Great"
+      },
+      {
+        "name": "Herbalism",
+        "level": "Good"
+      },
+      {
+        "name": "Animal Handling",
+        "level": "Good"
+      },
+      {
+        "name": "Quarterstaff",
+        "level": "Fair"
+      }
+    ],
+    "gifts": [
+      "Speaks with bees",
+      "Calm in any crisis"
+    ],
+    "faults": [
+      "Slow on his feet",
+      "Homesick"
+    ],
+    "equipment": [
+      "Oak quarterstaff",
+      "Brass bee-smoker"
+    ],
+    "inventory": [
+      "Jar of wildflower honey",
+      "Pouch of dried herbs",
+      "A letter from his sister"
+    ]
+  },
+  {
+    "name": "Aelindra Sunweaver",
+    "pronouns": "she/her",
+    "genre": "High Fantasy",
+    "concept": "An elven princess-mage exiled for reading the forbidden star-songs",
+    "appearance": "Tall, graceful elf woman with luminous pale-gold skin, long silver-white hair woven with tiny crystal beads, pointed ears, large luminous sapphire eyes, a flowing gown of starlit midnight-blue silk under a silver filigree circlet, and a staff of white wood topped with a floating shard of starlight.",
+    "backstory": "Aelindra was third in line to the Sapphire Throne of Ilvaren until she sang a star-song that showed the kingdom's fall. The Council of Elders called it treason and banished her. The song keeps singing in her dreams, and it's getting louder.",
+    "attributes": {
+      "Strength": "Mediocre",
+      "Agility": "Good",
+      "Endurance": "Fair",
+      "Reasoning": "Great",
+      "Perception": "Good",
+      "Willpower": "Great",
+      "Charm": "Good"
+    },
+    "skills": [
+      {
+        "name": "Star Magic",
+        "level": "Great"
+      },
+      {
+        "name": "Elven Lore",
+        "level": "Good"
+      },
+      {
+        "name": "Diplomacy",
+        "level": "Good"
+      },
+      {
+        "name": "Archery",
+        "level": "Fair"
+      },
+      {
+        "name": "Healing",
+        "level": "Fair"
+      }
+    ],
+    "gifts": [
+      "Star-song visions",
+      "Ageless elven grace"
+    ],
+    "faults": [
+      "Proud",
+      "Exiled and hunted by the Council"
+    ],
+    "equipment": [
+      "Starshard staff",
+      "Silver circlet"
+    ],
+    "inventory": [
+      "A single star-pearl",
+      "Royal seal, broken",
+      "Elven waybread"
+    ]
+  },
+  {
+    "name": "Thorin Ashmantle",
+    "pronouns": "he/him",
+    "genre": "High Fantasy",
+    "concept": "A dwarven runesmith who forged a weapon for a god and wants it back",
+    "appearance": "Broad, barrel-chested dwarf with weathered ruddy skin, a magnificent braided copper-red beard bound with iron rings, fierce amber eyes under heavy brows, a scarred bald head tattooed with glowing blue runes, heavy rune-etched steel plate over a leather smith's apron, and a great warhammer across his back.",
+    "backstory": "For three hundred years Thorin forged for the mountain kings. His masterwork, the hammer Dawnbreaker, was claimed by the storm god Vathrun and used to shatter his own clan's hold. Thorin swore on his forge to take it back.",
+    "attributes": {
+      "Strength": "Great",
+      "Agility": "Mediocre",
+      "Endurance": "Great",
+      "Reasoning": "Good",
+      "Perception": "Fair",
+      "Willpower": "Good",
+      "Charm": "Poor"
+    },
+    "skills": [
+      {
+        "name": "Runesmithing",
+        "level": "Great"
+      },
+      {
+        "name": "Warhammer",
+        "level": "Good"
+      },
+      {
+        "name": "Stonelore",
+        "level": "Good"
+      },
+      {
+        "name": "Appraisal",
+        "level": "Good"
+      },
+      {
+        "name": "Brewing",
+        "level": "Fair"
+      }
+    ],
+    "gifts": [
+      "Runes that glow near danger",
+      "Unshakeable as stone"
+    ],
+    "faults": [
+      "Holds grudges forever",
+      "Distrusts elves and magic he didn't forge"
+    ],
+    "equipment": [
+      "Runed warhammer",
+      "Dwarven plate"
+    ],
+    "inventory": [
+      "Smith's hammer and tongs",
+      "A flask of fire-ale",
+      "A shard of Dawnbreaker"
+    ]
+  },
+  {
+    "name": "Isolde of Wexmere",
+    "pronouns": "she/her",
+    "genre": "Medieval",
+    "concept": "A widowed noblewoman holding her late husband's castle against his greedy brother",
+    "appearance": "Poised woman in her thirties with fair skin, a long dark-auburn braid under a simple linen veil and gold circlet, steady grey-green eyes, a fitted deep-burgundy wool gown with a fur-trimmed mantle, a ring of keys at her girdle, and a slim riding sword at her side.",
+    "backstory": "Lord Edric of Wexmere died of a winter fever and left his lands to Isolde. His brother Sir Godric says a woman cannot hold Wexmere, and his men are already camped in the valley. The bishop, the king and the harvest will all decide who keeps the castle.",
+    "attributes": {
+      "Strength": "Mediocre",
+      "Agility": "Fair",
+      "Endurance": "Fair",
+      "Reasoning": "Great",
+      "Perception": "Good",
+      "Willpower": "Great",
+      "Charm": "Good"
+    },
+    "skills": [
+      {
+        "name": "Stewardship",
+        "level": "Great"
+      },
+      {
+        "name": "Courtly Intrigue",
+        "level": "Good"
+      },
+      {
+        "name": "Riding",
+        "level": "Good"
+      },
+      {
+        "name": "Swordplay",
+        "level": "Fair"
+      },
+      {
+        "name": "Latin Letters",
+        "level": "Good"
+      }
+    ],
+    "gifts": [
+      "Respected by the common folk",
+      "Reads people's lies"
+    ],
+    "faults": [
+      "Grief-stricken",
+      "Too proud to ask for help"
+    ],
+    "equipment": [
+      "Riding sword",
+      "Castle keys"
+    ],
+    "inventory": [
+      "Husband's signet ring",
+      "Letter to the king",
+      "Purse of silver pennies"
+    ]
+  },
+  {
+    "name": "Will Ashford",
+    "pronouns": "he/him",
+    "genre": "Medieval",
+    "concept": "A longbowman back from the war who finds his village has been sold",
+    "appearance": "Lean, wiry man in his late twenties with wind-burnt tan skin, short sandy hair, a crooked nose, sharp blue eyes, a stubbled jaw, a worn green-brown hooded tunic and padded gambeson, leather bracer on his left arm, and a tall yew longbow with a full quiver.",
+    "backstory": "Will spent six years fighting the king's war across the sea. He came home to Ashford to find his mother's farm fenced off and the village sold to a merchant lord who wants sheep, not peasants. He still has his bow, and he still has friends in the forest.",
+    "attributes": {
+      "Strength": "Good",
+      "Agility": "Good",
+      "Endurance": "Good",
+      "Reasoning": "Fair",
+      "Perception": "Great",
+      "Willpower": "Fair",
+      "Charm": "Fair"
+    },
+    "skills": [
+      {
+        "name": "Longbow",
+        "level": "Great"
+      },
+      {
+        "name": "Woodcraft",
+        "level": "Good"
+      },
+      {
+        "name": "Hunting",
+        "level": "Good"
+      },
+      {
+        "name": "Brawling",
+        "level": "Fair"
+      },
+      {
+        "name": "Soldiering",
+        "level": "Good"
+      }
+    ],
+    "gifts": [
+      "Dead-eye shot",
+      "Knows every forest path"
+    ],
+    "faults": [
+      "Hates nobles",
+      "Nightmares from the war"
+    ],
+    "equipment": [
+      "Yew longbow",
+      "Quiver of arrows",
+      "Padded gambeson"
+    ],
+    "inventory": [
+      "Discharge papers",
+      "Mother's wooden rosary",
+      "Hard bread and cheese"
+    ]
+  },
+  {
+    "name": "Kael Bloodrune",
+    "pronouns": "he/him",
+    "genre": "Sword-and-Sorcery",
+    "concept": "A barbarian exile who carries a cursed axe that thirsts for sorcerers",
+    "appearance": "Massive, broad-shouldered man with sun-bronzed skin covered in old scars, a wild mane of black hair with bone beads, ice-blue eyes, a heavy brow, a fur cloak over bare muscled chest, a wide leather war belt, fur-wrapped boots, and a black double-headed axe etched with red runes.",
+    "backstory": "Kael was chief's son of the Ice-Wolf tribe until a serpent-cult sorcerer bewitched the tribe into exiling him. In a frozen tomb he found the axe Ruinhunger, which drinks the blood of sorcerers and whispers their names. It is hungry, and so is he.",
+    "attributes": {
+      "Strength": "Great",
+      "Agility": "Good",
+      "Endurance": "Great",
+      "Reasoning": "Mediocre",
+      "Perception": "Good",
+      "Willpower": "Good",
+      "Charm": "Poor"
+    },
+    "skills": [
+      {
+        "name": "Axe Fighting",
+        "level": "Great"
+      },
+      {
+        "name": "Survival",
+        "level": "Good"
+      },
+      {
+        "name": "Climbing",
+        "level": "Good"
+      },
+      {
+        "name": "Intimidation",
+        "level": "Good"
+      },
+      {
+        "name": "Tracking",
+        "level": "Fair"
+      }
+    ],
+    "gifts": [
+      "Ruinhunger cuts through spells",
+      "Shrugs off cold and pain"
+    ],
+    "faults": [
+      "Hates all sorcery",
+      "Quick tempered"
+    ],
+    "equipment": [
+      "Ruinhunger, cursed axe",
+      "Fur cloak"
+    ],
+    "inventory": [
+      "Wolf-tooth necklace",
+      "Skin of strong mead",
+      "A sorcerer's stolen ring"
+    ]
+  },
+  {
+    "name": "Maya Reyes",
+    "pronouns": "she/her",
+    "genre": "Modern",
+    "concept": "A paramedic who keeps seeing the same stranger at every crash she works",
+    "appearance": "Athletic woman in her early thirties, warm brown skin, dark curly hair pulled into a practical ponytail, sharp dark-brown eyes, a small scar on her chin, a navy paramedic uniform with reflective strips and a radio on her shoulder, black work boots, and a trauma bag slung over one arm.",
+    "backstory": "Maya has worked the night shift in Bay City for nine years. In the last month she's seen the same man in a grey coat standing at the edge of four different crash scenes, never there when she looks twice. Last night, he knew her name.",
+    "attributes": {
+      "Strength": "Fair",
+      "Agility": "Good",
+      "Endurance": "Good",
+      "Reasoning": "Good",
+      "Perception": "Great",
+      "Willpower": "Good",
+      "Charm": "Fair"
+    },
+    "skills": [
+      {
+        "name": "First Aid",
+        "level": "Great"
+      },
+      {
+        "name": "Driving",
+        "level": "Good"
+      },
+      {
+        "name": "Observation",
+        "level": "Good"
+      },
+      {
+        "name": "Calm Talk",
+        "level": "Good"
+      },
+      {
+        "name": "Self-Defense",
+        "level": "Fair"
+      }
+    ],
+    "gifts": [
+      "Steady hands under pressure",
+      "Knows every hospital and back road in the city"
+    ],
+    "faults": [
+      "Can't walk away from someone hurt",
+      "Exhausted"
+    ],
+    "equipment": [
+      "Trauma bag",
+      "Ambulance radio"
+    ],
+    "inventory": [
+      "Phone with crash-scene photos",
+      "Coffee thermos",
+      "Badge and keys"
+    ]
+  },
+  {
+    "name": "Dr. Ilsa Varga",
+    "pronouns": "she/her",
+    "genre": "Science Fiction",
+    "concept": "A xenobiologist who's the only one left awake on a drifting colony ship",
+    "appearance": "Slim woman in her forties with pale skin, short silver-streaked black hair in a sharp bob, intense grey eyes behind thin augmented-reality lenses, a fitted white-and-teal research jumpsuit with a mission patch, a sample case on her hip, and a glowing wrist computer.",
+    "backstory": "The colony ship Perihelion was eighty years into its voyage when Ilsa woke early from cryosleep. The ship's AI won't explain why. Two thousand colonists are still asleep, and something from the last planetary sample is growing in the hydroponics bay.",
+    "attributes": {
+      "Strength": "Mediocre",
+      "Agility": "Fair",
+      "Endurance": "Fair",
+      "Reasoning": "Great",
+      "Perception": "Good",
+      "Willpower": "Good",
+      "Charm": "Fair"
+    },
+    "skills": [
+      {
+        "name": "Xenobiology",
+        "level": "Great"
+      },
+      {
+        "name": "Medicine",
+        "level": "Good"
+      },
+      {
+        "name": "Computers",
+        "level": "Good"
+      },
+      {
+        "name": "Zero-G Movement",
+        "level": "Fair"
+      },
+      {
+        "name": "Lab Chemistry",
+        "level": "Good"
+      }
+    ],
+    "gifts": [
+      "Eidetic memory",
+      "Ship-wide science clearance"
+    ],
+    "faults": [
+      "Cold and distant",
+      "Can't stop experimenting"
+    ],
+    "equipment": [
+      "Sample case",
+      "Wrist computer",
+      "Cutting laser scalpel"
+    ],
+    "inventory": [
+      "Cryopod keycard",
+      "Photo of her daughter",
+      "Sealed alien spore vial"
+    ]
+  },
+  {
+    "name": "Jax Corrin",
+    "pronouns": "he/him",
+    "genre": "Science Fiction",
+    "concept": "A smuggler pilot with a stolen ship and a bounty on his head",
+    "appearance": "Rangy man in his thirties with tan skin, a cocky grin, messy dark-blond hair, a short beard, green eyes, a battered brown flight jacket covered in mismatched patches, a holstered blaster on his thigh, and a cybernetic left hand of scratched chrome.",
+    "backstory": "Jax 'borrowed' the fast courier ship Lucky Number from a crime syndicate after they shorted his payment. Inside the cargo hold he found a sleeping young woman in a stasis pod and a bounty with his face on it. He's running, and he doesn't know who she is yet.",
+    "attributes": {
+      "Strength": "Fair",
+      "Agility": "Great",
+      "Endurance": "Fair",
+      "Reasoning": "Fair",
+      "Perception": "Good",
+      "Willpower": "Fair",
+      "Charm": "Great"
+    },
+    "skills": [
+      {
+        "name": "Piloting",
+        "level": "Great"
+      },
+      {
+        "name": "Blasters",
+        "level": "Good"
+      },
+      {
+        "name": "Bluffing",
+        "level": "Good"
+      },
+      {
+        "name": "Smuggling",
+        "level": "Good"
+      },
+      {
+        "name": "Ship Repair",
+        "level": "Fair"
+      }
+    ],
+    "gifts": [
+      "Lucky in a dogfight",
+      "Knows a guy on every station"
+    ],
+    "faults": [
+      "Owes everyone money",
+      "Can't resist a bad bet"
+    ],
+    "equipment": [
+      "Blaster pistol",
+      "Cybernetic hand",
+      "The Lucky Number (stolen ship)"
+    ],
+    "inventory": [
+      "Fake ID chips",
+      "Stasis pod access code",
+      "Deck of cards"
+    ]
+  },
+  {
+    "name": "Rin Kurosawa",
+    "pronouns": "she/her",
+    "genre": "Future-tech/Mecha",
+    "concept": "A rookie mech pilot synced to a prototype nobody else can control",
+    "appearance": "Slender woman in her mid-twenties, light skin, short choppy dark-teal hair, sharp gold eyes, a fitted black-and-white neural-link pilot suit with glowing cyan seams, a sync collar at her neck, and a battered orange flight jacket over her shoulders.",
+    "backstory": "Rin was a mechanic's daughter on Orbital Base Kestrel until an attack forced her into the cockpit of Prototype EX-09 Valkyrie. It synced to her at 97% when every soldier before her had failed. Now the military wants her as a pilot, and the enemy wants her alive.",
+    "attributes": {
+      "Strength": "Fair",
+      "Agility": "Great",
+      "Endurance": "Fair",
+      "Reasoning": "Good",
+      "Perception": "Good",
+      "Willpower": "Good",
+      "Charm": "Mediocre"
+    },
+    "skills": [
+      {
+        "name": "Mech Piloting",
+        "level": "Great"
+      },
+      {
+        "name": "Mechanics",
+        "level": "Good"
+      },
+      {
+        "name": "Tactics",
+        "level": "Fair"
+      },
+      {
+        "name": "Hand-to-Hand",
+        "level": "Fair"
+      },
+      {
+        "name": "Hacking",
+        "level": "Fair"
+      }
+    ],
+    "gifts": [
+      "Perfect neural sync with EX-09",
+      "Reflexes faster than any trained pilot"
+    ],
+    "faults": [
+      "Reckless in battle",
+      "Doesn't trust adults in uniform"
+    ],
+    "equipment": [
+      "Neural-link pilot suit",
+      "Prototype mech EX-09 Valkyrie"
+    ],
+    "inventory": [
+      "Father's wrench",
+      "Ration bars",
+      "Cracked data tablet"
+    ]
+  },
+  {
+    "name": "Marcus Hale",
+    "pronouns": "he/him",
+    "genre": "Future-tech/Mecha",
+    "concept": "A veteran mech ace forced out of retirement for one impossible mission",
+    "appearance": "Grizzled man in his fifties with dark brown skin, close-cropped grey hair and beard, a scar across his right cheek, deep-set brown eyes, a heavy olive military pilot suit with faded ace insignia and dog tags, and a cybernetic right eye glowing red.",
+    "backstory": "Colonel Marcus Hale flew the Iron Saint in the Ceres War and retired after losing his entire squad. Now the Directorate has stolen the Iron Saint's successor, and the only pilot who knows its flaws is him. He's been given four green cadets and three days.",
+    "attributes": {
+      "Strength": "Good",
+      "Agility": "Fair",
+      "Endurance": "Good",
+      "Reasoning": "Good",
+      "Perception": "Great",
+      "Willpower": "Great",
+      "Charm": "Fair"
+    },
+    "skills": [
+      {
+        "name": "Mech Piloting",
+        "level": "Great"
+      },
+      {
+        "name": "Tactics",
+        "level": "Great"
+      },
+      {
+        "name": "Leadership",
+        "level": "Good"
+      },
+      {
+        "name": "Gunnery",
+        "level": "Good"
+      },
+      {
+        "name": "Mech Repair",
+        "level": "Fair"
+      }
+    ],
+    "gifts": [
+      "Cybernetic targeting eye",
+      "Legend among pilots"
+    ],
+    "faults": [
+      "Survivor's guilt",
+      "Bad back"
+    ],
+    "equipment": [
+      "Mech Iron Saint II",
+      "Sidearm"
+    ],
+    "inventory": [
+      "Squad photo",
+      "Dog tags of his old squad",
+      "Cigar"
+    ]
+  },
+  {
+    "name": "Nova Blaze",
+    "pronouns": "she/her",
+    "genre": "Superheroes",
+    "concept": "A grad student who just found out she can turn into living light",
+    "appearance": "Energetic woman of twenty-four, light brown skin, long wavy black hair with a streak of glowing gold, bright hazel eyes that glow when she powers up, a homemade superhero suit of white and gold with a star emblem, a short cape made from a curtain, and sneakers.",
+    "backstory": "Zoe Park was cramming for finals when a lab accident at Metro University bathed her in stellar radiation. Now she glows when she's nervous, flies when she's scared, and one wrong sneeze can black out the block. A villain called Eclipse has noticed her light.",
+    "attributes": {
+      "Strength": "Mediocre",
+      "Agility": "Good",
+      "Endurance": "Fair",
+      "Reasoning": "Good",
+      "Perception": "Good",
+      "Willpower": "Fair",
+      "Charm": "Good"
+    },
+    "skills": [
+      {
+        "name": "Light Powers",
+        "level": "Good"
+      },
+      {
+        "name": "Flight",
+        "level": "Fair"
+      },
+      {
+        "name": "Science",
+        "level": "Good"
+      },
+      {
+        "name": "Social Media",
+        "level": "Good"
+      },
+      {
+        "name": "Running",
+        "level": "Fair"
+      }
+    ],
+    "gifts": [
+      "Turns into living light",
+      "Fast learner"
+    ],
+    "faults": [
+      "Secret identity is shaky",
+      "Powers flare with emotion"
+    ],
+    "equipment": [
+      "Homemade suit",
+      "Phone"
+    ],
+    "inventory": [
+      "Student ID",
+      "Energy drinks",
+      "Half-finished essay"
+    ]
+  },
+  {
+    "name": "Kenji Takeda",
+    "pronouns": "he/him",
+    "genre": "Martial Arts",
+    "concept": "A wandering swordsman sworn never to draw his blade again",
+    "appearance": "Lean, composed man in his thirties, light-tan skin, long black hair tied in a topknot, a thin moustache, calm dark eyes, a faded indigo kimono and grey hakama, straw sandals, a wide straw hat, and a katana bound shut in its scabbard with a white cord.",
+    "backstory": "Kenji was the Shogun's finest blade until the day he cut down an innocent man on orders. He bound his sword shut with prayer cord and walks the roads as a nobody. But the warlord who gave that order is gathering an army, and the cord is fraying.",
+    "attributes": {
+      "Strength": "Good",
+      "Agility": "Great",
+      "Endurance": "Good",
+      "Reasoning": "Fair",
+      "Perception": "Good",
+      "Willpower": "Great",
+      "Charm": "Fair"
+    },
+    "skills": [
+      {
+        "name": "Kenjutsu",
+        "level": "Great"
+      },
+      {
+        "name": "Unarmed Combat",
+        "level": "Good"
+      },
+      {
+        "name": "Meditation",
+        "level": "Good"
+      },
+      {
+        "name": "Calligraphy",
+        "level": "Fair"
+      },
+      {
+        "name": "Wilderness Travel",
+        "level": "Good"
+      }
+    ],
+    "gifts": [
+      "Strikes faster than the eye can follow",
+      "Unbreakable focus"
+    ],
+    "faults": [
+      "Vow never to draw his sword",
+      "Haunted by the man he killed"
+    ],
+    "equipment": [
+      "Bound katana",
+      "Straw hat"
+    ],
+    "inventory": [
+      "Prayer cord",
+      "Wooden flute",
+      "Rice ball wrapped in leaf"
+    ]
+  },
+  {
+    "name": "Elara Moonfield",
+    "pronouns": "she/her",
+    "genre": "Isekai",
+    "concept": "A burned-out nurse reincarnated as a village healer with an absurdly strong cheat skill",
+    "appearance": "Slim woman in her mid-twenties, fair skin, long wavy honey-blonde hair in a loose side braid, gentle green eyes, a white healer's robe with a light-blue apron and a sunflower embroidered on the chest, a wooden staff with a sprouting leaf at the top, and a satchel of herbs.",
+    "backstory": "On Earth, Emi Takahashi was a 26-year-old night-shift nurse who collapsed after a thirty-hour shift. She woke in the arms of the Goddess of Harvest, who gave her [Absolute Recovery] as an apology, then dropped her in the village of Lindale in a fresh body of a twenty-four-year-old woman. She just wants a quiet life running a clinic, but the kingdom's Hero Party needs a healer.",
+    "attributes": {
+      "Strength": "Mediocre",
+      "Agility": "Fair",
+      "Endurance": "Fair",
+      "Reasoning": "Good",
+      "Perception": "Good",
+      "Willpower": "Great",
+      "Charm": "Good"
+    },
+    "skills": [
+      {
+        "name": "Healing Magic",
+        "level": "Great"
+      },
+      {
+        "name": "Medicine",
+        "level": "Good"
+      },
+      {
+        "name": "Herbalism",
+        "level": "Good"
+      },
+      {
+        "name": "Cooking",
+        "level": "Good"
+      },
+      {
+        "name": "Staff",
+        "level": "Mediocre"
+      }
+    ],
+    "gifts": [
+      "Cheat skill [Absolute Recovery]: heals any wound or illness, even curses",
+      "Modern medical knowledge"
+    ],
+    "faults": [
+      "Can't refuse anyone who's sick",
+      "Terrified of monsters"
+    ],
+    "equipment": [
+      "Sprouting healer's staff",
+      "Healer's robe"
+    ],
+    "inventory": [
+      "Her old nurse's watch (still ticking)",
+      "Herb satchel",
+      "Village registration card"
+    ]
+  },
+  {
+    "name": "Noah Bennett",
+    "pronouns": "he/him",
+    "genre": "Romance & Slice of Life",
+    "concept": "A burned-out city chef who inherits his grandmother's seaside cafe",
+    "appearance": "Tall man of twenty-eight with warm olive skin, tousled dark-brown hair, a short neat beard, soft brown eyes with laugh lines, a rolled-sleeve white button-up shirt under a navy canvas apron, faded jeans, a small burn scar on his left forearm, and a silver wristwatch.",
+    "backstory": "Noah quit a Michelin-starred kitchen in the city the week his grandmother left him the Driftwood Cafe in the seaside town of Port Lorne. He meant to sell it. Then he met the regulars, the stubborn cat that came with it, and the florist next door who thinks he's an arrogant city boy.",
+    "attributes": {
+      "Strength": "Fair",
+      "Agility": "Fair",
+      "Endurance": "Good",
+      "Reasoning": "Good",
+      "Perception": "Good",
+      "Willpower": "Fair",
+      "Charm": "Good"
+    },
+    "skills": [
+      {
+        "name": "Cooking",
+        "level": "Great"
+      },
+      {
+        "name": "Small Talk",
+        "level": "Good"
+      },
+      {
+        "name": "Running a Business",
+        "level": "Fair"
+      },
+      {
+        "name": "Guitar",
+        "level": "Fair"
+      },
+      {
+        "name": "Swimming",
+        "level": "Good"
+      }
+    ],
+    "gifts": [
+      "Food that makes people open up",
+      "Remembers everyone's order"
+    ],
+    "faults": [
+      "Workaholic",
+      "Avoids talking about his feelings"
+    ],
+    "equipment": [
+      "Chef's knife roll",
+      "Grandmother's recipe book"
+    ],
+    "inventory": [
+      "Keys to the Driftwood Cafe",
+      "Phone full of unanswered texts",
+      "A cat named Biscuit (sort of)"
+    ]
+  },
+  {
+    "name": "Mia Laurent",
+    "pronouns": "she/her",
+    "genre": "Romance & Slice of Life",
+    "concept": "A shy illustrator who moves into a noisy apartment building full of strange neighbours",
+    "appearance": "Slim woman of twenty-six with fair freckled skin, long wavy copper-red hair usually in a messy bun held by a pencil, big green eyes behind round glasses, an oversized cream knit sweater, paint-stained jeans, canvas sneakers, and a sketchbook always under her arm.",
+    "backstory": "Mia draws children's books and talks more to her houseplants than to people. After a breakup she moves into apartment 4B of the Larkspur Building, where the walls are thin, the landlord throws rooftop parties, and the guy in 4A plays saxophone at midnight.",
+    "attributes": {
+      "Strength": "Mediocre",
+      "Agility": "Fair",
+      "Endurance": "Fair",
+      "Reasoning": "Good",
+      "Perception": "Great",
+      "Willpower": "Fair",
+      "Charm": "Fair"
+    },
+    "skills": [
+      {
+        "name": "Illustration",
+        "level": "Great"
+      },
+      {
+        "name": "Baking",
+        "level": "Good"
+      },
+      {
+        "name": "Noticing Details",
+        "level": "Good"
+      },
+      {
+        "name": "Plant Care",
+        "level": "Good"
+      },
+      {
+        "name": "Small Talk",
+        "level": "Mediocre"
+      }
+    ],
+    "gifts": [
+      "Draws people exactly as they feel",
+      "Everyone tells her their secrets"
+    ],
+    "faults": [
+      "Painfully shy",
+      "Overthinks every message"
+    ],
+    "equipment": [
+      "Sketchbook and pencils",
+      "Old film camera"
+    ],
+    "inventory": [
+      "Moving boxes",
+      "Spare key to 4B",
+      "Half a lemon cake"
+    ]
+  }
+]

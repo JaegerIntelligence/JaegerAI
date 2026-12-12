@@ -1,0 +1,45 @@
+{
+  "keep_alive": "20m",
+  "prewarm": true,
+  "context_size": 32768,
+  "history_turns": 12,
+  "history_chars_per_message": 4000,
+  "memory_limit": 40,
+  "auto_memory_mode": "always",
+  "stream_replies": true,
+  "chat_options": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "presence_penalty": 1.5
+  },
+  "agent": {
+    "enabled": true,
+    "mode": "auto",
+    "max_steps": 150,
+    "max_reply_tokens": 6000,
+    "auto_approve": [
+      "list_dir",
+      "read_file",
+      "find_files",
+      "search_files",
+      "web_search",
+      "fetch_url",
+      "remember",
+      "forget",
+      "load_skill",
+      "show_model",
+      "list_jobs",
+      "list_projects",
+      "start_project",
+      "open_project",
+      "update_project_notes",
+      "close_project"
+    ],
+    "command_timeout_seconds": 120,
+    "web_access": true,
+    "think": false,
+    "self_review": true,
+    "self_review_min_lines": 20
+  }
+}

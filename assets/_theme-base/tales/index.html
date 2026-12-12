@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Maeve Tales</title>
+  <link rel="icon" type="image/png" sizes="16x16" href="icons/icon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="icons/icon-48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="icon" type="image/png" sizes="256x256" href="icons/icon-256.png">
+  <link rel="stylesheet" href="tales.css">
+  <script type="module" src="tales.js"></script>
+</head>
+<body data-view="play">
+  <header class="top">
+    <div class="brand"><span class="mark">◆</span> Maeve <span class="thin">Tales</span></div>
+    <nav class="sections" role="tablist">
+      <button data-view="play" class="on"><i>✦</i> Play</button>
+      <button data-view="heroes"><i>♛</i> Heroes</button>
+      <button data-view="lore"><i>❖</i> Lore Books</button>
+      <button data-view="library"><i>⚑</i> Hero Library</button>
+    </nav>
+    <div class="engine" id="engine">Runs on this PC, offline</div>
+  </header>
+
+  <!-- ================= PLAY ================= -->
+  <main class="view play" data-for="play">
+    <aside class="panel shelf">
+      <button class="primary wide" id="new-tale">＋ New tale</button>
+      <div class="label">Your tales</div>
+      <div id="tale-list" class="tale-list"></div>
+    </aside>
+
+    <section class="stage">
+      <div class="stage-head" id="stage-head">
+        <div>
+          <div class="where" id="where">Pick a tale or start a new one</div>
+          <div class="tale-title" id="tale-title"></div>
+        </div>
+        <div class="badges">
+          <span class="badge" id="mode-badge"></span>
+          <span class="badge risk" id="risk-badge"></span>
+          <span class="badge" id="reroll-badge"></span>
+        </div>
+      </div>
+
+      <div class="feed" id="feed">
+        <div class="empty-stage">
+          <div class="core-glow"></div>
+          <h2>Every story starts with a hero.</h2>
+          <p>Make one under <b>Heroes</b> (or recruit one from the <b>Hero Library</b>), then press <b>New tale</b>.
+            Maeve tells the story, voices everyone you meet and draws each moment.</p>
+        </div>
+      </div>
+
+      <div class="status hidden" id="status"><span class="spinner"></span><span id="status-text"></span></div>
+
+      <div class="picker hidden" id="picker">
+        <div class="picker-title">Where does the story go next?</div>
+        <div class="cards3">
+          <button class="plot" data-choice="plot_a"><b>Plot A</b><span id="plot-a"></span></button>
+          <button class="plot" data-choice="plot_b"><b>Plot B</b><span id="plot-b"></span></button>
+          <button class="plot surprise" data-choice="surprise"><b>Surprise</b><span>A hidden card. Maeve knows; you don't.</span></button>
+        </div>
+        <div class="power">
+          <input class="field" id="power" maxlength="800" placeholder="Power Prompt: write your own next scene (binding)…">
+          <button class="ghost" id="power-go">Use my scene</button>
+        </div>
+      </div>
+
+      <div class="fallen hidden" id="fallen">
+        <b>Your hero has fallen.</b> In Challenge mode death is real. You can rewind to the start of this scene and try again.
+        <button class="primary" id="rewind">Rewind the scene</button>
+      </div>
+
+      <form class="composer" id="composer">
+        <select id="acting" class="field acting" title="Who acts"></select>
+        <textarea id="move" rows="2" maxlength="3000"
+          placeholder="What does your hero do or say?  (Director's notes in brackets steer Maeve, never the dice)"></textarea>
+        <div class="composer-actions">
+          <button class="primary" id="act" type="submit">Act</button>
+          <div class="oracle-row">
+            <select id="odds" class="field small" title="Oracle odds"></select>
+            <button class="ghost" id="ask-oracle" type="button" title="Ask the Oracle a yes/no question">Oracle</button>
+          </div>
+        </div>
+        <div class="composer-tools">
+          <button type="button" class="link" id="end-scene">End scene</button>
+          <button type="button" class="link" id="end-chapter">Conclude chapter</button>
+          <button type="button" class="link" id="rewind-any">Rewind scene</button>
+          <span class="hint">Enter to act · Shift+Enter for a new line</span>
+        </div>
+      </form>
+    </section>
+
+    <aside class="panel side">
+      <div class="tabs five" role="tablist">
+        <button class="tab active" data-side="sheet">Hero</button>
+        <button class="tab" data-side="quests">Quests</button>
+        <button class="tab" data-side="people">People</button>
+        <button class="tab" data-side="journal">Journal</button>
+        <button class="tab" data-side="settings">⚙</button>
+      </div>
+      <div data-side-panel="sheet" id="side-sheet"></div>
+      <div data-side-panel="quests" class="hidden">
+        <div id="quests"></div>
+        <details class="own">
+          <summary>Write your own quest</summary>
+          <input class="field" id="quest-title" maxlength="80" placeholder="Quest">
+          <textarea id="quest-detail" rows="2" maxlength="400" placeholder="What it takes"></textarea>
+          <div class="row">
+            <select id="quest-kind" class="field small"><option value="scene">Scene quest</option><option value="story">Story quest</option></select>
+            <button class="ghost" id="quest-add">Add</button>
+          </div>
+        </details>
+      </div>
+      <div data-side-panel="people" class="hidden" id="people"></div>
+      <div data-side-panel="journal" class="hidden">
+        <div id="journal"></div>
+        <div class="book-maker">
+          <div class="label">Make a comic book</div>
+          <div class="row">
+            <span>Scenes</span><input class="field tiny" id="book-first" type="number" min="1" value="1">
+            <span>to</span><input class="field tiny" id="book-last" type="number" min="1" value="1">
+            <button class="ghost" id="book-go">Make PDF</button>
+          </div>
+          <div id="books"></div>
+        </div>
+      </div>
+      <div data-side-panel="settings" class="hidden" id="tale-settings">
+        <label class="label">Title</label><input class="field" id="set-title" maxlength="80">
+        <label class="label">Mode</label>
+        <select class="field" id="set-mode">
+          <option value="story">Story: no dice, your hero can't die</option>
+          <option value="game">Game: dice with luck smoothing, can't die</option>
+          <option value="challenge">Challenge: pure dice, your hero can die</option>
+        </select>
+        <label class="label">Pictures</label>
+        <select class="field" id="set-pictures">
+          <option value="every">Every moment</option><option value="scenes">Scene openings only</option>
+          <option value="ask">Only when I ask</option>
+        </select>
+        <label class="label">Romance</label>
+        <select class="field" id="set-heat"><option value="off">Fade to black</option><option value="sweet">Sweet (up to kisses)</option><option value="steamy">Steamy</option></select>
+        <label class="label">Art style</label><select class="field" id="set-style"></select>
+        <label class="check"><input type="checkbox" id="set-picker"> Scene Picker between scenes</label>
+        <label class="label">Lines <small>(never shown)</small></label>
+        <textarea id="set-lines" rows="2" placeholder="one per line"></textarea>
+        <label class="label">Veils <small>(only off-camera)</small></label>
+        <textarea id="set-veils" rows="2" placeholder="one per line"></textarea>
+        <div class="row"><input class="field" id="xcard" placeholder="X-Card: a theme to drop from now on"><button class="ghost" id="xcard-go">X</button></div>
+        <button class="primary wide" id="set-save">Save tale settings</button>
+        <div class="label">Voices</div>
+        <label class="check"><input type="checkbox" id="set-voices"> Characters get their own voices</label>
+        <label class="label">Storyteller's voice</label>
+        <select class="field" id="set-narrator"></select>
+        <div id="voice-cast"></div>
+        <button class="link danger" id="archive-tale">Put this tale away (archived, not deleted)</button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ================= HEROES ================= -->
+  <main class="view heroes hidden" data-for="heroes">
+    <aside class="panel shelf">
+      <button class="primary wide" id="new-hero">＋ New hero</button>
+      <div class="label">Your heroes</div>
+      <div id="hero-list" class="hero-list"></div>
+    </aside>
+    <section class="panel editor" id="hero-editor">
+      <div class="editor-grid">
+        <div class="portrait-box">
+          <div class="portrait" id="hero-portrait"><span>No portrait yet</span></div>
+          <select class="field wide" id="hero-style" title="Art style for the portrait"></select>
+          <button class="ghost wide" id="hero-draw" style="margin-top:6px">Paint portrait</button>
+          <label class="check" title="Pictures draw Maeve's real look for this hero"><input type="checkbox" id="hero-maeve"> This hero is Maeve</label>
+          <div class="points" id="hero-points"></div>
+        </div>
+        <div>
+          <div class="maker">
+            <div class="label">Let Maeve build the sheet</div>
+            <div class="row">
+              <select class="field" id="hero-genre"></select>
+              <input class="field" id="hero-concept" maxlength="1200" placeholder="Concept: a disgraced knight who talks to her sword…">
+              <button class="ghost" id="hero-generate">Build</button>
+            </div>
+            <div class="hint" id="hero-progress"></div>
+          </div>
+          <div class="two">
+            <div><label class="label">Name</label><input class="field" id="hero-name" maxlength="60"></div>
+            <div class="two">
+              <div><label class="label">Pronouns</label><input class="field" id="hero-pronouns" maxlength="30"></div>
+              <div><label class="label">Voice</label><select class="field" id="hero-voice"></select></div>
+            </div>
+          </div>
+          <label class="label">Concept</label><input class="field" id="hero-concept-line" maxlength="300">
+          <label class="label">Looks <small>(kept the same in every picture)</small></label>
+          <textarea id="hero-appearance" rows="3" maxlength="1500"></textarea>
+          <label class="label">Backstory</label><textarea id="hero-backstory" rows="3" maxlength="3000"></textarea>
+        </div>
+      </div>
+      <div class="sheet-grid">
+        <div>
+          <div class="label">Attributes</div>
+          <div id="hero-attributes" class="attr-grid"></div>
+        </div>
+        <div>
+          <div class="label">Skills <small>(at least three)</small></div>
+          <div id="hero-skills"></div>
+          <button class="link" id="skill-add">＋ skill</button>
+        </div>
+      </div>
+      <div class="four">
+        <div><label class="label">Gifts</label><textarea id="hero-gifts" rows="3" placeholder="one per line"></textarea></div>
+        <div><label class="label">Faults</label><textarea id="hero-faults" rows="3" placeholder="one per line"></textarea></div>
+        <div><label class="label">Equipment</label><textarea id="hero-equipment" rows="3" placeholder="one per line"></textarea></div>
+        <div><label class="label">Inventory</label><textarea id="hero-inventory" rows="3" placeholder="one per line"></textarea></div>
+      </div>
+      <label class="label">Lore Book</label>
+      <select class="field" id="hero-lore"></select>
+      <div class="row end">
+        <button class="link danger" id="hero-delete">Delete hero</button>
+        <button class="link danger" id="hero-archive">Archive hero</button>
+        <button class="ghost" id="hero-export">Save hero to a file</button>
+        <button class="primary" id="hero-save">Save hero</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= LORE ================= -->
+  <main class="view lore hidden" data-for="lore">
+    <aside class="panel shelf">
+      <button class="primary wide" id="new-lore">＋ New Lore Book</button>
+      <div class="label">Lore Books</div>
+      <div id="lore-list" class="hero-list"></div>
+    </aside>
+    <section class="panel editor">
+      <p class="hint">Everything in a Lore Book is canon: Maeve keeps the story true to it. Heroes who share a Lore Book can play one tale together (party play).</p>
+      <div class="two">
+        <div><label class="label">Name</label><input class="field" id="lore-name" maxlength="80"></div>
+        <div><label class="label">Genre</label><input class="field" id="lore-genre" maxlength="40"></div>
+      </div>
+      <label class="label">World</label><textarea id="lore-world" rows="5"></textarea>
+      <label class="label">Locations</label><textarea id="lore-locations" rows="5"></textarea>
+      <label class="label">Characters</label><textarea id="lore-characters" rows="5"></textarea>
+      <label class="label">History</label><textarea id="lore-history" rows="5"></textarea>
+      <label class="label">Notes</label><textarea id="lore-notes" rows="3"></textarea>
+      <div class="row end"><button class="link danger" id="lore-delete">Delete Lore Book</button><button class="primary" id="lore-save">Save Lore Book</button></div>
+    </section>
+  </main>
+
+  <!-- ================= LIBRARY ================= -->
+  <main class="view library hidden" data-for="library">
+    <section class="panel editor">
+      <div class="row between">
+        <div>
+          <h3>Hero Library</h3>
+          <p class="hint">Ready-made heroes to recruit, and heroes saved to files. Recruiting makes your own copy with a fresh Lore Book.</p>
+        </div>
+        <div class="row">
+          <select class="field small" id="lib-style" title="Art style for the portraits"></select>
+          <button class="ghost" id="paint-all">✎ Paint missing portraits</button>
+          <button class="ghost" id="repaint-all">↻ Repaint all</button>
+          <label class="ghost file-button">Load a hero file…<input type="file" id="import" accept=".json" hidden></label>
+        </div>
+      </div>
+      <div class="cards" id="starters"></div>
+    </section>
+  </main>
+
+  <!-- ================= NEW TALE ================= -->
+  <dialog id="new-dialog">
+    <form method="dialog" class="dialog">
+      <h3>New tale</h3>
+      <div class="label">Heroes <small>(pick more than one for party play)</small></div>
+      <div id="pick-heroes" class="pick-heroes"></div>
+      <div class="label">Mode</div>
+      <div class="cards3 modes">
+        <label class="mode-card"><input type="radio" name="mode" value="story"><b>Story</b><span>No dice. Whatever you write, your hero does.</span></label>
+        <label class="mode-card"><input type="radio" name="mode" value="game" checked><b>Game</b><span>Dice and skills decide, with help when luck turns. Can't die.</span></label>
+        <label class="mode-card"><input type="radio" name="mode" value="challenge"><b>Challenge</b><span>Pure dice, real danger. Heroes can fall. Quests grow twice as fast.</span></label>
+      </div>
+      <div class="two">
+        <div><label class="label">Title <small>(optional)</small></label><input class="field" id="new-title" maxlength="80"></div>
+        <div><label class="label">Pictures</label>
+          <select class="field" id="new-pictures">
+            <option value="every">Every moment</option><option value="scenes">Scene openings only</option><option value="ask">Only when I ask</option>
+          </select></div>
+      </div>
+      <label class="label">How it opens <small>(optional, binding)</small></label>
+      <textarea id="new-opening" rows="2" maxlength="1200" placeholder="Start in a rain-soaked tavern where someone has just been poisoned…"></textarea>
+      <div class="two">
+        <div><label class="label">Romance</label><select class="field" id="new-heat">
+          <option value="off">Fade to black</option><option value="sweet">Sweet (up to kisses)</option><option value="steamy">Steamy</option></select></div>
+      </div>
+      <div class="two">
+        <div><label class="label">Art style</label><select class="field" id="new-style"></select></div>
+        <div><label class="label">Lines <small>(never shown, one per line)</small></label><textarea id="new-lines" rows="1"></textarea></div>
+      </div>
+      <div class="row end">
+        <button class="ghost" value="cancel">Cancel</button>
+        <button class="primary" id="new-go" value="go">Begin</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ================= DICE ================= -->
+  <div class="dice-overlay hidden" id="dice">
+    <div class="dice-card">
+      <div class="dice-skill" id="dice-skill"></div>
+      <div class="dice-row" id="dice-row"></div>
+      <div class="bar">
+        <span class="end fail">FAILURE</span>
+        <div class="track"><div class="zone partial"></div><div class="zone success"></div>
+          <div class="marker" id="dice-marker"><div class="face" id="dice-face"></div></div></div>
+        <span class="end win">SUCCESS</span>
+      </div>
+      <div class="dice-outcome" id="dice-outcome"></div>
+      <div class="dice-math" id="dice-math"></div>
+      <div class="row center">
+        <button class="ghost hidden" id="dice-reroll">Reroll (once a scene)</button>
+        <button class="primary" id="dice-ok">Continue</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast hidden" id="toast"></div>
+  <audio id="player"></audio>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maeve on your phone</title>
+<link rel="icon" href="/icon-192.png">
+<link rel="stylesheet" href="/app.css">
+<style>
+  body { overflow: auto; height: auto; }
+  .pair { max-width: 980px; margin: 0 auto; padding: 28px 24px 60px; display: grid; grid-template-columns: 340px 1fr; gap: 28px; }
+  h1 { color: var(--gold); font-weight: 600; margin: 0 0 4px; grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; }
+  h1 img { width: 54px; height: 54px; border-radius: 50%; }
+  .sub { grid-column: 1 / -1; color: var(--muted); margin-top: -18px; }
+  .card { background: var(--surface); border: 1px solid rgba(255,111,216,.25); border-radius: 18px; padding: 20px; }
+  .qr { background: #fff; border-radius: 14px; padding: 14px; display: grid; place-items: center; min-height: 300px; color: #333; text-align: center; }
+  .qr svg { width: 280px; height: 280px; }
+  .primary:disabled { opacity: .4; box-shadow: none; }
+  .code { font-size: 26px; white-space: nowrap; letter-spacing: .1em; text-align: center; color: var(--gold); margin: 16px 0 4px; font-weight: 700; user-select: all; }
+  .url { text-align: center; color: var(--muted); font-size: 13px; word-break: break-all; }
+  ol { padding-left: 20px; margin: 0; } li { margin: 0 0 12px; }
+  li b { color: var(--gold); }
+  .ok { color: #5fe3a1; } .warn { color: #ffcf6b; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 10px 0; }
+  .row input[type=password] { padding: 9px 12px; border-radius: 10px; background: var(--input); border: 1px solid var(--border); outline: none; width: 150px; }
+  button.pill, a.pill { cursor: pointer; } .primary { padding: 10px 18px; }
+  label { display: flex; gap: 10px; align-items: center; cursor: pointer; }
+  input[type=checkbox] { accent-color: var(--accent); width: 18px; height: 18px; }
+  #msg { white-space: pre-wrap; font-size: 13px; color: var(--muted); }
+  h3 { color: var(--gold); margin: 0 0 12px; font-weight: 600; }
+  .stack { display: flex; flex-direction: column; gap: 20px; }
+  @media (max-width: 760px) { .pair { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="professional">
+<div class="pair">
+  <h1><img src="/core.png" alt="">Maeve on your phone</h1>
+  <div class="sub">This page only opens on this PC. Your phone gets the same Maeve, running here on your PC.</div>
+  <div class="stack">
+    <div class="card">
+      <div id="qr" class="qr">Loading…</div>
+      <div class="code" id="code">····-····-····</div>
+      <div class="url" id="url"></div>
+    </div>
+    <div class="card">
+      <h3>Private Maeve's PIN</h3>
+      <div class="note" id="pinState"></div>
+      <div class="row"><input id="pin" type="password" inputmode="numeric" placeholder="4–12 digits" maxlength="12"><button class="pill" id="pinSave">Save PIN</button></div>
+      <div class="note">On the phone, long-press Maeve's name at the top to switch, then type this PIN. She locks again after 20 minutes without use.</div>
+    </div>
+  </div>
+  <div class="stack">
+    <div class="card">
+      <h3>Set up (once)</h3>
+      <ol>
+        <li id="s1"><b>Tailscale on this PC.</b> Install it free from <a class="pill" href="https://tailscale.com/download/windows" target="_blank" rel="noopener">tailscale.com/download</a> and sign in. <span id="s1state"></span></li>
+        <li><b>Tailscale on your phone.</b> Get Tailscale from the App Store or Google Play and sign in with the same account. Leave it connected.</li>
+        <li id="s3"><b>Turn on phone access.</b> This tells Tailscale to carry Maeve to your phone, privately and with HTTPS (needed for voice and the home-screen app). Nothing goes on the open internet.
+          <div class="row"><button class="primary" id="serveOn">Turn on phone access</button><button class="pill" id="serveOff">Turn off</button><span id="s3state"></span></div>
+          <div id="enable" class="note"></div>
+        </li>
+        <li><b>On your phone</b>, scan the code on the left with the camera (or open the link), then type the sign-in code under it.</li>
+        <li><b>Make it an app.</b> iPhone: Share › Add to Home Screen. Android (Chrome): ⋮ › Add to Home screen / Install app.</li>
+      </ol>
+      <div id="msg"></div>
+    </div>
+    <div class="card">
+      <h3>Options</h3>
+      <label><input type="checkbox" id="autostart"> Start phone access whenever Maeve Hub opens</label>
+      <div class="note" style="margin:4px 0 12px 28px">Pair it with "Open Maeve Hub at Windows sign-in" on the Hub so Maeve is always reachable while the PC is on.</div>
+      <label><input type="checkbox" id="lan"> Also allow home Wi-Fi without Tailscale (http)</label>
+      <div class="note" style="margin:4px 0 12px 28px" id="lanNote">Chat, pictures and music work this way, but phones only allow the microphone and the home-screen app over the Tailscale link. Windows may ask to allow Python through the firewall: choose Private networks only.</div>
+      <div class="row"><button class="pill" id="restart">Restart phone access</button><button class="pill" id="reset">Make a new sign-in code</button><span class="note" id="phones"></span></div>
+    </div>
+  </div>
+</div>
+<script src="/qrcode.js"></script>
+<script src="/pair.js"></script>
+</body>
+</html>

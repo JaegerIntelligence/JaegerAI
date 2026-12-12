@@ -1,0 +1,11 @@
+comfy-aimdo==0.6.0
+comfy-angle==0.1.1
+comfy-kitchen==0.2.41
+comfyui-embedded-docs==0.5.16
+comfyui_frontend_package==1.58.5
+comfyui_workflow_templates==0.11.105
+comfyui-workflow-templates-core==0.3.396
+comfyui-workflow-templates-json==0.1.131
+comfyui-workflow-templates-media-api==0.3.84
+comfyui-workflow-templates-media-assets-01==0.1.48
+comfyui-workflow-templates-media-assets-02==0.1.30

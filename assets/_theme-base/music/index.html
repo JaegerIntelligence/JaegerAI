@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Maeve Music</title>
+<link rel="icon" type="image/png" sizes="16x16" href="icons/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/icon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="256x256" href="icons/icon-256.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="music.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><span class="mark">✦</span> Maeve <span class="thin">Music</span></div>
+    <nav class="nav">
+      <button data-go="home" class="on"><i>⌂</i> Home</button>
+      <button data-go="search"><i>⌕</i> Search</button>
+      <button data-go="get"><i>⤓</i> Get music</button>
+      <button data-go="covers"><i>✦</i> Maeve's covers</button>
+    </nav>
+    <div class="lib">
+      <div class="lib-head"><span>Your library</span><button id="newPlaylist" title="New playlist">＋</button></div>
+      <div class="chips">
+        <button data-go="playlists">Playlists</button>
+        <button data-go="albums">Albums</button>
+        <button data-go="artists">Artists</button>
+        <button data-go="themes">Themes</button>
+        <button data-go="favorites">Favorites</button>
+      </div>
+      <div class="lib-list" id="libList"></div>
+    </div>
+    <div class="side-foot">
+      <button data-go="settings"><i>⚙</i> Settings</button>
+      <span id="status" class="status"></span>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <div class="main-top">
+      <div class="history"><button id="back" title="Back">‹</button><button id="fwd" title="Forward">›</button></div>
+      <input id="quick" class="quick" placeholder="What do you want to play?" autocomplete="off">
+    </div>
+    <div id="view" class="view"></div>
+  </main>
+
+  <footer class="bar">
+    <div class="now" id="nowMini">
+      <img id="miniArt" alt="">
+      <div class="now-text"><div id="miniTitle" class="t">Nothing playing</div><div id="miniArtist" class="a"></div></div>
+      <button id="miniHeart" class="heart" title="Favorite">♡</button>
+    </div>
+    <div class="controls">
+      <div class="buttons">
+        <button id="shuffle" title="Shuffle">⤮</button>
+        <button id="prev" title="Previous">⏮</button>
+        <button id="play" class="play" title="Play">▶</button>
+        <button id="next" title="Next">⏭</button>
+        <button id="repeat" title="Repeat">↻</button>
+      </div>
+      <div class="progress"><span id="pos">0:00</span><input id="seek" type="range" min="0" max="1000" value="0"><span id="dur">0:00</span></div>
+    </div>
+    <div class="extra">
+      <button id="openNow" title="Now playing: visualizer or cover">◉ Now playing</button>
+      <button id="lyricsQuick" title="Lyrics">♫ Lyrics</button>
+      <button id="queueBtn" title="Queue">☰</button>
+      <span class="vol">🔈<input id="volume" type="range" min="0" max="1" step="0.01" value="0.8"></span>
+    </div>
+  </footer>
+</div>
+
+<section id="nowFull" class="nowfull hidden">
+  <canvas id="viz"></canvas>
+  <div class="cover-stage" id="coverStage"><img id="bigCover" alt=""></div>
+  <div class="nf-top">
+    <button id="closeNow" title="Close">⌄</button>
+    <div class="seg" id="viewSeg">
+      <button data-view="visualizer">Visualizer</button>
+      <button data-view="cover">Album cover</button>
+      <button data-view="both">Both</button>
+    </div>
+    <select id="visualPick" title="Visualizer style">
+      <option value="aura">Aura</option>
+      <option value="bloom">Bloom</option>
+      <option value="waves">Neon waves</option>
+    </select>
+    <button id="lyricsBtn" class="nf-toggle" title="Show or hide the lyrics">♫ Lyrics</button>
+    <div class="seg" id="coverSeg">
+      <button data-cover="maeve">Maeve's cover</button>
+      <button data-cover="original">Original</button>
+    </div>
+  </div>
+  <div class="lyrics hidden" id="lyrics"><div class="lyrics-body" id="lyricsBody"></div></div>
+  <div class="nf-info"><div id="nfTitle" class="nf-title"></div><div id="nfArtist" class="nf-artist"></div></div>
+</section>
+
+<aside id="queuePanel" class="queue hidden">
+  <div class="q-head"><b>Queue</b><button id="closeQueue">✕</button></div>
+  <div id="queueList"></div>
+</aside>
+
+<div id="menu" class="menu hidden"></div>
+<div id="dropHint" class="drop hidden">Drop an album folder, music files, or Maeve album covers</div>
+<div id="lightbox" class="lightbox hidden"><img id="lightImg" alt=""><div id="lightCap"></div></div>
+<audio id="audio" crossorigin="anonymous" preload="auto"></audio>
+<script src="music.js"></script>
+</body>
+</html>
